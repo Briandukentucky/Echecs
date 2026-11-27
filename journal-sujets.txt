@@ -1,5 +1,12 @@
 # Journal des sujets — echec.et.kat (Maître Moustache & Minouche)
 # Format : date de publication | catégorie | sujet
+# --- Vidéos publiées avant l'automatisation (lues sur TikTok via Metricool le 27/11/2026) ---
+2026-11-13 | Règles | Introduction aux règles : but de la partie, déplacement des pièces, règles des pions
+2026-11-15 | Règles | Le roque
+2026-11-16 | Règles | Échec, échec et mat, pat
+2026-11-17 | Ouverture | L'ouverture italienne (centre, développement, roque)
+2026-11-18 | Ouverture | Le système de Londres (Ff4, pyramide, roque)
+# --- Vidéos produites par la tâche automatique ---
 2026-11-30 | Ouverture | La partie italienne (1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5 4.c3 Cf6 5.d4)
 2026-12-01 | Principe | La fourchette (4.Cg5 / 6.Cxf7, attaque du foie frit)
 2026-12-02 | Partie célèbre | La partie de l'Opéra, Morphy vs Brunswick & Isouard, Paris 1858
