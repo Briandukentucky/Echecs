@@ -4,8 +4,8 @@
 import sys, os, subprocess, math
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
-SRC = sys.argv[1]           # dossier contenant les frames de référence tpl_*.png, r_a.png, r_b.png
-OUT = sys.argv[2]           # dossier de sortie des images
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "charte")  # charte graphique
+OUT = sys.argv[2] if len(sys.argv) > 2 else "frames"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 X0, Y0, SQ = 156, 300, 96
 LIGHT, DARK = (240, 217, 181), (181, 136, 99)
@@ -93,7 +93,9 @@ def wrap(d, text, font, maxw):
         else: lines.append(cur); cur = w_
     lines.append(cur); return lines
 
-def bubble(img, text):
+PINK, BLUE = (214, 51, 108), (31, 95, 191)   # couleurs des dialogues : Minouche rose, Maître Moustache bleu
+SPEAKER = {"MQ": PINK, "MS": PINK, "MH": PINK, "MT": BLUE, "MN": BLUE, "MMH": BLUE}
+def bubble(img, text, color=(17, 17, 17)):
     d = ImageDraw.Draw(img); box = (66, 1136, 934, 1346)
     d.rectangle(box, fill=(255, 255, 255))
     size = 60
@@ -105,7 +107,7 @@ def bubble(img, text):
     asc, desc = font.getmetrics(); cx = (box[0]+box[2])/2
     y = (box[1]+box[3])/2 - (lh*(len(lines)-1)+asc+desc)/2
     for l in lines:
-        d.text((cx-d.textlength(l, font=font)/2, y), l, font=font, fill=(17, 17, 17)); y += lh
+        d.text((cx-d.textlength(l, font=font)/2, y), l, font=font, fill=color); y += lh
 
 def title(img, text):
     d = ImageDraw.Draw(img); d.rectangle((78, 176, 1002, 258), fill=(255, 255, 255))
@@ -149,7 +151,7 @@ os.makedirs(OUT, exist_ok=True)
 n = 0; MV = 0.55
 for tpl, txt, dur, pos, moves, hl, red, arrs in SC:
     base = TPLI[tpl].copy(); title(base, "Le coup du berger")
-    if txt: bubble(base, txt)
+    if txt: bubble(base, txt, SPEAKER[tpl])
     frames = int(round(dur*FPS)); b = dict(pos)
     seq = []
     t = 0.25
