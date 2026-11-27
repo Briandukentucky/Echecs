@@ -30,6 +30,11 @@ Leurs expressions de référence se trouvent dans les fichiers `tpl_*.png` :
   - Maître Moustache : **bleu** (31, 95, 191).
 - **Fin de vidéo** : un cadre rose « Abonne-toi pour la prochaine leçon ! @echec.et.kat ».
 - **Musique** : piano doux.
+- **Rythme** : environ 20 % plus rapide que les premières vidéos.
+  - Une bulle reste affichée 3,5 à 4,5 secondes.
+  - Le déplacement d'une pièce dure environ 0,45 seconde.
+  - Le temps gagné sert à ajouter du contenu, en restant entre 55 et 75 secondes au total.
+  - Dans `generateur/berger.py`, c'est la constante `RYTHME = 0.8`.
 
 ## Outils
 - `generateur/berger.py` : modèle de générateur qui applique cette charte. On peut s'en servir de base pour une nouvelle vidéo.

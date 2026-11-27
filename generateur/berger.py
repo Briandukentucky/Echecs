@@ -146,12 +146,15 @@ SC = [
  ("MMH", "Retiens : au début, f7 n'est défendu que par le roi. Surveille-le ! Et une dame sortie trop tôt se fait souvent chasser.", 6.0, final, [], [], [], []),
  ("CTA", None, 3.5, final, [], [], [], []),
 ]
+# Rythme : depuis le 27/11/2026, les nouvelles vidéos sont ~20 % plus rapides (RYTHME = 0.8).
+# La vidéo du berger a été produite avec RYTHME = 1.0 ; mettre 0.8 pour les suivantes et ajouter du contenu.
+RYTHME = float(os.environ.get("RYTHME", "0.8"))
 os.makedirs(OUT, exist_ok=True)
-n = 0; MV = 0.55
+n = 0; MV = 0.55*RYTHME
 for tpl, txt, dur, pos, moves, hl, red, arrs in SC:
     base = TPLI[tpl].copy(); title(base, "Le coup du berger")
     if txt: bubble(base, txt)
-    frames = int(round(dur*FPS)); b = dict(pos)
+    frames = int(round(dur*RYTHME*FPS)); b = dict(pos)
     seq = []
     t = 0.25
     for m in moves: seq.append((t, m)); t += MV
