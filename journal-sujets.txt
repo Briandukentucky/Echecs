@@ -7,7 +7,7 @@
 2026-11-17 | Ouverture | L'ouverture italienne (centre, développement, roque)
 2026-11-18 | Ouverture | Le système de Londres (Ff4, pyramide, roque)
 # --- Vidéos produites par la tâche automatique ---
-2026-11-30 | Ouverture | La partie italienne (1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5 4.c3 Cf6 5.d4)
+2026-11-30 | Ouverture | Le coup du berger : 1.e4 e5 2.Fc4 Cc6 3.Dh5, le piège 3...Cf6?? 4.Dxf7 mat, la défense 3...g6 4.Df3 Cf6 (remplace la partie italienne, déjà publiée le 17/11)
 2026-12-01 | Principe | La fourchette (4.Cg5 / 6.Cxf7, attaque du foie frit)
 2026-12-02 | Partie célèbre | La partie de l'Opéra, Morphy vs Brunswick & Isouard, Paris 1858
 2026-12-03 | Principe | Le clouage (absolu Fb5 / relatif Fg4)
