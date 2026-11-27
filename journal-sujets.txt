@@ -1,0 +1,8 @@
+# Journal des sujets — echec.et.kat (Maître Moustache & Minouche)
+# Format : date de publication | catégorie | sujet
+2026-11-30 | Ouverture | La partie italienne (1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5 4.c3 Cf6 5.d4)
+2026-12-01 | Principe | La fourchette (4.Cg5 / 6.Cxf7, attaque du foie frit)
+2026-12-02 | Partie célèbre | La partie de l'Opéra, Morphy vs Brunswick & Isouard, Paris 1858
+2026-12-03 | Principe | Le clouage (absolu Fb5 / relatif Fg4)
+2026-12-04 | Coup célèbre | L'étude de Réti (1921), 1.Rg7 !!
+2026-12-05 | Ouverture | Le gambit dame (accepté : piège 3...b5 ; refusé 2...e6)
