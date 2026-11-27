@@ -93,8 +93,7 @@ def wrap(d, text, font, maxw):
         else: lines.append(cur); cur = w_
     lines.append(cur); return lines
 
-PINK, BLUE = (214, 51, 108), (31, 95, 191)   # couleurs des dialogues : Minouche rose, Maître Moustache bleu
-SPEAKER = {"MQ": PINK, "MS": PINK, "MH": PINK, "MT": BLUE, "MN": BLUE, "MMH": BLUE}
+# Texte des dialogues : toujours en noir. Étiquettes : Minouche rose, Maître Moustache bleu (déjà dans les images de charte/).
 def bubble(img, text, color=(17, 17, 17)):
     d = ImageDraw.Draw(img); box = (66, 1136, 934, 1346)
     d.rectangle(box, fill=(255, 255, 255))
@@ -151,7 +150,7 @@ os.makedirs(OUT, exist_ok=True)
 n = 0; MV = 0.55
 for tpl, txt, dur, pos, moves, hl, red, arrs in SC:
     base = TPLI[tpl].copy(); title(base, "Le coup du berger")
-    if txt: bubble(base, txt, SPEAKER[tpl])
+    if txt: bubble(base, txt)
     frames = int(round(dur*FPS)); b = dict(pos)
     seq = []
     t = 0.25

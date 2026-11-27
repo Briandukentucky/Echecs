@@ -24,9 +24,9 @@ Leurs expressions de référence se trouvent dans les fichiers `tpl_*.png` :
   - Les coups sont animés.
   - Les cases de départ et d'arrivée sont dorées.
   - Les menaces sont en rouge, les bonnes idées en vert.
-- **En bas** : une bulle de dialogue blanche, avec une étiquette au nom du personnage qui parle (rose pour Minouche, gris-bleu pour Maître Moustache) et une pointe tournée vers lui.
-- **Couleur du texte des dialogues** :
-  - Minouche : **rose** (214, 51, 108) ;
+- **En bas** : une bulle de dialogue **blanche**, avec le texte en **noir**, et une pointe tournée vers le personnage qui parle.
+- **Étiquettes de nom au-dessus des bulles**, dans la couleur du personnage :
+  - Minouche : **rose** (252, 92, 160) ;
   - Maître Moustache : **bleu** (31, 95, 191).
 - **Fin de vidéo** : un cadre rose « Abonne-toi pour la prochaine leçon ! @echec.et.kat ».
 - **Musique** : piano doux.
@@ -34,4 +34,5 @@ Leurs expressions de référence se trouvent dans les fichiers `tpl_*.png` :
 ## Outils
 - `generateur/berger.py` : modèle de générateur qui applique cette charte. On peut s'en servir de base pour une nouvelle vidéo.
 - `generateur/moustache_roux.py` : remet Maître Moustache en roux sur une vidéo ou une image.
+- `generateur/etiquette_bleue.py` : passe l'étiquette « Maître Moustache » en bleu sur une vidéo ou une image.
 - `r_a.png` et `r_b.png` : images de référence qui servent à reconstituer l'échiquier vide.
