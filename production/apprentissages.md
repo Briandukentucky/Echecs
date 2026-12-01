@@ -13,6 +13,20 @@ Tenu par la tâche du dimanche. Lu AVANT de choisir les sujets et d'écrire les 
 
 **Claude propose seulement, sans appliquer (règles)** : tout ce qui touche aux personnages, aux voix, à la musique, aux bruitages, au fond, à la mise en page, à la miniature (hors texte de l'accroche), au moteur, aux règles de `personnages/REGLES.md`, à la plage de durée, au nombre de vidéos ou aux horaires. Ces propositions vont dans le compte rendu du dimanche, section « Ce que j'ai appris cette semaine ».
 
+## Phase en cours : RODAGE (depuis le 02/12/2026, jusqu'à ce que Brian l'élargisse)
+
+Demande de Brian : « N'oublie pas de me demander mon avis, surtout les premières semaines. Une fois que tu auras pris le pli, je te laisserai plus de liberté. »
+- Pendant le rodage, **aucun changement de stratégie n'est appliqué sans l'avis de Brian**, même dans le cadre « contenu » ci-dessus. Claude propose ses changements dans le compte rendu du dimanche (numérotés), et ne les applique qu'**à partir de la semaine où la réponse de Brian figure dans « Décisions de Brian »** ci-dessous.
+- Sans réponse de Brian : on continue comme avant, sans rien changer, et la proposition est reposée la semaine suivante.
+- Reste libre comme avant : le choix des sujets de la semaine selon les règles habituelles, l'écriture des scripts, titres, légendes et accroches.
+- Brian élargira la liberté lui-même : sa décision sera inscrite ici, avec la date.
+
+## Décisions de Brian
+
+Réponses de Brian aux propositions des comptes rendus, inscrites par Claude lors des sessions avec Brian. La production du dimanche les applique à partir de la date indiquée. Format : date | proposition | décision de Brian.
+
+(Aucune décision pour l'instant.)
+
 ## Méthode
 
 - Statistiques TikTok par vidéo (Metricool) : vues (TKPO07), taux de visionnage complet (TKPO13), temps moyen regardé (TKPO15), likes (TKPO08), commentaires (TKPO09), partages (TKPO10), part des vues venant du fil « Pour toi » (TKPO16), durée (TKPO06).
