@@ -352,9 +352,11 @@ def evenements(scenes, minu=None):
     return ev, T
 
 
-def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", musique=True, voix=None, minu=None):
+def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", musique=True, voix=None, minu=None,
+              decalage=0.0):
     """Assemble les images de out_dir en MP4 avec la bande son
-    (bruitages + musique de la catégorie + voix, la musique baisse pendant les dialogues)."""
+    (bruitages + musique de la catégorie + voix, la musique baisse pendant les dialogues).
+    decalage : retard du son en secondes (1 image quand la miniature ouvre la vidéo)."""
     import audio, musique as MU
     minu = minu or minutage(scenes, voix)
     ev, duree = evenements(scenes, minu)
@@ -366,7 +368,7 @@ def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", mus
     wav = os.path.join(out_dir, "bande_son.wav")
     audio.bande_son(ev, duree, wav, musique, categorie, MU.graine(titre), voix=pistes)
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(out_dir, "f%05d.png"),
-                    "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    "-itsoffset", f"{decalage:.4f}", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
     print("vidéo :", mp4)
 
@@ -381,10 +383,13 @@ def description(texte):
     return texte if CREDIT_VOIX in texte else f"{texte}\n\n{CREDIT_VOIX}"
 
 
-def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True):
+def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True, miniature=None):
     """Écrit une image PNG par trame dans out_dir (comme berger.py).
     voix=True : les personnages parlent (Piper), la durée des scènes suit les répliques
     et la bouche suit la voix. Si mp4 et ffmpeg sont donnés, assemble aussi la vidéo avec le son.
+    miniature : réglages de la miniature (voir miniature.py : position, fleches, rouges, accroche,
+    partie...). Elle devient la toute première image de la vidéo (couverture par défaut sur TikTok)
+    et est aussi enregistrée à côté de la vidéo (<video>_miniature.png).
     Renvoie (nombre d'images, liste des voix ou None)."""
     assert categorie in CATEGORIES, f"catégorie inconnue : {categorie}"
     os.makedirs(out_dir, exist_ok=True)
@@ -398,6 +403,16 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True
               "Raccourcir les répliques ou découper le sujet en série (REGLES.md).")
     titre_cal = calque_titre(titre, categorie)
     n, T, MV = 0, 0.0, 0.55 * RYTHME
+    if miniature:
+        import shutil
+        from miniature import miniature as faire_miniature
+        reglages = dict(miniature)
+        position = reglages.pop("position")
+        chemin = faire_miniature(titre, categorie, position, os.path.join(out_dir, "miniature.png"), **reglages)
+        shutil.copy(chemin, os.path.join(out_dir, f"f{n:05d}.png"))
+        if mp4:
+            shutil.copy(chemin, os.path.splitext(mp4)[0] + "_miniature.png")
+        n += 1
     for i, (code, txt, dur, pos, moves, hl, red, arrs) in enumerate(scenes):
         frames, v = minu[i], (V[i] if V else None)
         seq, t_ = [], 0.25
@@ -439,5 +454,6 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True
         T += frames / FPS
     print("frames", n, "durée", round(n / FPS, 1))
     if mp4 and ffmpeg:
-        assembler(scenes, out_dir, mp4, ffmpeg, categorie, titre, voix=V, minu=minu)
+        assembler(scenes, out_dir, mp4, ffmpeg, categorie, titre, voix=V, minu=minu,
+                  decalage=1 / FPS if miniature else 0.0)
     return n, V

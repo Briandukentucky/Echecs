@@ -37,8 +37,11 @@ SC = [
     ("CTA", None, 3.5, final, [], [], [], []),
 ]
 
+# Miniature : position clé de la vidéo + accroche (ajouter partie="1/3" pour une série)
+MINIATURE = dict(position=mat, fleches=[("c4", "f7", RED)], rouges=["e8"], accroche="Mat en 4 coups !")
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "frames"
     mp4 = sys.argv[2] if len(sys.argv) > 2 else None
     ff = sys.argv[3] if len(sys.argv) > 3 else None
-    produire(TITRE, CATEGORIE, SC, out, mp4, ff)
+    produire(TITRE, CATEGORIE, SC, out, mp4, ff, miniature=MINIATURE)

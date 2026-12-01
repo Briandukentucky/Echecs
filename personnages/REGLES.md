@@ -44,6 +44,14 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 - **Taille des personnages** : environ 2 fois plus grands que dans les anciennes vidéos (Maître Moustache ≈ 470 px de haut), Minouche plus petite que lui. Surveiller la zone du bas, recouverte par la légende TikTok.
 - **Flèches sur l'échiquier (à développer)** : montrer les actions des pièces avec des flèches, et à terme les **arborescences de coups** (plusieurs suites possibles depuis une même position). *(demande de Brian, 01/12/2026)*
 
+## Miniature
+
+**Validée** sur `apercus/miniature_berger.png` et `apercus/miniature_serie.png` *(01/12/2026, "très bien")*. Code : `generateur/miniature.py`.
+- De haut en bas : étiquette de catégorie, **titre en très gros** (blanc, contour noir, 1 ou 2 lignes), **accroche en jaune** (ex. « Mat en 4 coups ! »), **position clé** de la vidéo avec ses flèches, puis les deux personnages avec une expression adaptée au sujet.
+- Série : pastille jaune « 1/3 » en haut à droite.
+- **Tout l'essentiel dans la zone centrale 3:4** (y de 240 à 1680), car la grille du profil TikTok rogne le haut et le bas. Les pieds des personnages peuvent en sortir, pas leurs visages.
+- **Livraison** : la miniature est la toute première image de la vidéo (1/30 s, invisible pour le spectateur, couverture par défaut sur TikTok). Le son est décalé d'une image pour rester synchronisé. Une copie est enregistrée à côté de la vidéo (`<video>_miniature.png`) pour un envoi à Metricool plus tard, possible seulement avec un compte TikTok Business et une chaîne YouTube vérifiée.
+
 ## Fond
 
 - **Dégradé net, une teinte par catégorie**, avec des bulles floues qui montent lentement (code : `fond.py`). **Validé.** *(01/12/2026)*
