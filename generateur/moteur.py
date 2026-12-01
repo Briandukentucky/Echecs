@@ -113,18 +113,120 @@ def _ctr(s):
     return x + SQ / 2, y + SQ / 2
 
 
-def _fleche(d, a, b, col):
+# ------------------------------------------------------------------ flèches
+# Une flèche s'écrit (départ, arrivée, couleur) ou (départ, arrivée, couleur, étiquette).
+#   couleurs : RED (menace / erreur), GREEN (bon coup), BLEU_F (idée, option), ORANGE (attention)
+#   pale(couleur) : flèche estompée (option déjà vue ou mise de côté)
+#   étiquette : texte court dans une pastille au milieu de la flèche, ex. "1", "2", "3" pour les options
+# Le cavalier a une flèche en L. Les flèches se tracent du départ vers l'arrivée, l'une après l'autre.
+BLEU_F, ORANGE = (40, 120, 230, 225), (245, 150, 30, 230)
+APPARITION_FLECHE = 0.35     # durée du tracé d'une flèche (s)
+ECART_FLECHES = 0.3          # délai entre deux flèches d'une même scène (s)
+_SSF = 2                     # suréchantillonnage des flèches (bords lisses)
+
+
+def pale(col):
+    return tuple(col[:3]) + (85,)
+
+
+def _dist_segment(p, a, b):
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    L2 = (bx - ax) ** 2 + (by - ay) ** 2
+    u = 0 if L2 == 0 else max(0, min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / L2))
+    return math.hypot(px - ax - u * (bx - ax), py - ay - u * (by - ay))
+
+
+def _chemin(a, b, autres=()):
+    """Points du trajet : droit, ou en L pour un saut de cavalier.
+    Le L prend le côté qui gêne le moins les autres flèches (à égalité : grand côté d'abord)."""
     (x1, y1), (x2, y2) = _ctr(a), _ctr(b)
-    ang = math.atan2(y2 - y1, x2 - x1)
-    L = math.hypot(x2 - x1, y2 - y1)
-    hl, hw, w = 40, 26, 11
-    ex, ey = x1 + math.cos(ang) * (L - hl), y1 + math.sin(ang) * (L - hl)
-    px, py = -math.sin(ang), math.cos(ang)
-    d.polygon([(x1 + px * w, y1 + py * w), (ex + px * w, ey + py * w), (ex - px * w, ey - py * w), (x1 - px * w, y1 - py * w)], fill=col)
-    d.polygon([(ex + px * hw, ey + py * hw), (x2, y2), (ex - px * hw, ey - py * hw)], fill=col)
+    df, dr = abs(FILES.index(b[0]) - FILES.index(a[0])), abs(int(b[1]) - int(a[1]))
+    if {df, dr} != {1, 2}:
+        return [(x1, y1), (x2, y2)]
+    grand, petit = ((x1, y2), (x2, y1)) if dr == 2 else ((x2, y1), (x1, y2))
+
+    def gene(coin):
+        segs = [((x1, y1), coin), (coin, (x2, y2))]
+        n = 0
+        for c, d_ in autres:
+            pa, pb = _ctr(c), _ctr(d_)
+            for s0, s1 in segs:
+                for k in range(5):                         # quelques points le long de l'autre flèche
+                    q = (pa[0] + (pb[0] - pa[0]) * k / 4, pa[1] + (pb[1] - pa[1]) * k / 4)
+                    if _dist_segment(q, s0, s1) < SQ * 0.35:
+                        n += 1
+        return n
+    coin = petit if gene(petit) < gene(grand) else grand
+    return [(x1, y1), coin, (x2, y2)]
 
 
-def echiquier(img, b, hl=(), red=(), arrows=(), moving=None):
+def _couper(pts, lg):
+    """Garde les lg premiers pixels du trajet."""
+    out, reste = [pts[0]], lg
+    for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+        L = math.hypot(xb - xa, yb - ya)
+        if reste >= L:
+            out.append((xb, yb)); reste -= L
+        else:
+            u = reste / L if L else 0
+            out.append((xa + (xb - xa) * u, ya + (yb - ya) * u))
+            break
+    return out
+
+
+def _longueur(pts):
+    return sum(math.hypot(xb - xa, yb - ya) for (xa, ya), (xb, yb) in zip(pts, pts[1:]))
+
+
+def _point_a(pts, lg):
+    return _couper(pts, lg)[-1]
+
+
+def _fleche(calque, a, b, col, etiquette=None, prog=1.0, autres=()):
+    """Dessine une flèche avec contour sur un calque RGBA couvrant le cadre de l'échiquier (suréchantillonné).
+    Avec une étiquette, la pastille numérotée est posée sur la case d'arrivée et la flèche pointe vers elle."""
+    k, ox, oy = _SSF, CADRE[0], CADRE[1]
+    pts = [((x - ox) * k, (y - oy) * k) for x, y in _chemin(a, b, autres)]
+    w, o, hl, hw = 20 * k, 4 * k, 42 * k, 30 * k            # largeur, contour, longueur et demi-largeur de la pointe
+    r = 30 * k                                               # rayon de la pastille
+    arrivee = pts[-1]
+    if etiquette:                                            # la flèche s'arrête au bord de la pastille
+        pts = _couper(pts, _longueur(pts) - r - o)
+    total = _longueur(pts)
+    lg = max(1.0, total * prog)
+    tracé = _couper(pts, lg)
+    (xp, yp), (xq, yq) = _point_a(pts, max(0.0, lg - hl)), tracé[-1]
+    ang = math.atan2(yq - yp, xq - xp)
+    ux, uy, px, py = math.cos(ang), math.sin(ang), -math.sin(ang), math.cos(ang)
+    corps = _couper(pts, max(1.0, lg - hl * 0.6))
+    pointe = [(xp + px * hw, yp + py * hw), (xq, yq), (xp - px * hw, yp - py * hw)]
+    pointe_c = [(xp + px * (hw + o * 1.6) - ux * o, yp + py * (hw + o * 1.6) - uy * o),
+                (xq + ux * o * 2.2, yq + uy * o * 2.2),
+                (xp - px * (hw + o * 1.6) - ux * o, yp - py * (hw + o * 1.6) - uy * o)]
+    couche = Image.new("RGBA", calque.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(couche)
+    x0, y0 = pts[0]
+    plein = tuple(col[:3]) + (255,)
+    # contour
+    d.line(corps, fill=OL + (255,), width=w + 2 * o, joint="curve")
+    d.ellipse((x0 - w / 2 - o, y0 - w / 2 - o, x0 + w / 2 + o, y0 + w / 2 + o), fill=OL + (255,))
+    d.polygon(pointe_c, fill=OL + (255,))
+    # intérieur
+    d.line(corps, fill=plein, width=w, joint="curve")
+    d.ellipse((x0 - w / 2, y0 - w / 2, x0 + w / 2, y0 + w / 2), fill=plein)
+    d.polygon(pointe, fill=plein)
+    if etiquette and prog >= 1.0:
+        mx, my = arrivee
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 255, 255, 255), outline=OL + (255,), width=o + k)
+        d.text((mx, my), etiquette, font=police(34 * k), fill=plein, anchor="mm", stroke_width=k, stroke_fill=OL)
+    alpha = len(col) > 3 and col[3] or 255
+    if alpha < 255:
+        couche.putalpha(couche.getchannel("A").point(lambda v: v * alpha // 255))
+    calque.alpha_composite(couche)
+
+
+def echiquier(img, b, hl=(), red=(), arrows=(), moving=None, progres=None):
+    """progres : liste (une valeur de 0 à 1 par flèche) pour l'animation du tracé ; None = flèches complètes."""
     d = ImageDraw.Draw(img)
     d.rounded_rectangle(CADRE, radius=16, fill=BOIS, outline=OL, width=6)
     bd = EMPTY.copy().convert("RGBA")
@@ -141,11 +243,15 @@ def echiquier(img, b, hl=(), red=(), arrows=(), moving=None):
         p, (mx, my) = moving; bd.alpha_composite(SPR[p], (int(mx - X0), int(my - Y0)))
     img.paste(bd.convert("RGB"), (X0, Y0))
     if arrows:
-        ar = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ad = ImageDraw.Draw(ar)
-        for a, c, col in arrows:
-            _fleche(ad, a, c, col)
-        img.paste(ar, (0, 0), ar)
+        cw, ch = CADRE[2] - CADRE[0], CADRE[3] - CADRE[1]
+        calque = Image.new("RGBA", (cw * _SSF, ch * _SSF), (0, 0, 0, 0))
+        for i, fl in enumerate(arrows):
+            p = 1.0 if progres is None else progres[i]
+            if p > 0:
+                autres = [(g[0], g[1]) for j, g in enumerate(arrows) if j != i]
+                _fleche(calque, fl[0], fl[1], fl[2], fl[3] if len(fl) > 3 else None, min(1.0, p), autres)
+        calque = calque.resize((cw, ch), Image.LANCZOS)
+        img.paste(calque, (CADRE[0], CADRE[1]), calque)
 
 
 # ------------------------------------------------------------------ titre, bulle, écran de fin
@@ -346,8 +452,15 @@ def evenements(scenes, minu=None):
             ev.append((T + t_ + MV * 0.85, "prise" if c in b else "coup"))
             b = play(b, (a, c)); t_ += MV
         if arrs:
-            couleurs = [col for _, _, col in arrs]
-            ev.append((T + t_, "menace" if RED in couleurs else "ding"))
+            nettes = [fl[2] for fl in arrs if len(fl[2]) < 4 or fl[2][3] > 100]   # les flèches pâles restent muettes
+            for k, fl in enumerate(arrs):
+                if fl[2] in nettes:
+                    ev.append((T + t_ + k * ECART_FLECHES, "trait"))
+            fin_fl = T + t_ + (len(arrs) - 1) * ECART_FLECHES + APPARITION_FLECHE
+            if RED in nettes:
+                ev.append((fin_fl, "menace"))
+            elif GREEN in nettes:
+                ev.append((fin_fl, "ding"))
         T += frames / FPS
     return ev, T
 
@@ -435,7 +548,8 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True
             img = F.fond(categorie, tg)
             img.paste(titre_cal, (0, 0), titre_cal)
             echiquier(img, cur, hl=(list(hl) if fin else []) + lasthl, red=red if fin else [],
-                      arrows=arrs if fin else [], moving=moving)
+                      arrows=arrs if fin else [], moving=moving,
+                      progres=[(tl - done_t - k * ECART_FLECHES) / APPARITION_FLECHE for k in range(len(arrs))])
             if v:                                   # bouche calée sur le volume de la voix
                 kv = int(round((tl - DEBUT_VOIX) * FPS))
                 bouche = float(v["enveloppe"][kv]) if 0 <= kv < len(v["enveloppe"]) else 0.0

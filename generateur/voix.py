@@ -9,7 +9,9 @@ import difflib, json, os, re, subprocess, wave
 import numpy as np
 from diction import a_prononcer
 
-OUTILS = os.environ.get("OUTILS_ECHECS", r"C:\Users\Brian\OneDrive\Documents\Projets\outils")
+# Ordinateur de Brian (Windows) ou environnement cloud (Linux, installé par outils/installer_voix.sh)
+OUTILS = os.environ.get("OUTILS_ECHECS", r"C:\Users\Brian\OneDrive\Documents\Projets\outils" if os.name == "nt"
+                        else "/tmp/outils_echecs")
 PIPER = os.path.join(OUTILS, "piper", "piper.exe" if os.name == "nt" else "piper")
 VOIX = os.path.join(OUTILS, "piper", "voix")
 VOSK = os.path.join(OUTILS, "vosk", "vosk-model-small-fr-0.22")

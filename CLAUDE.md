@@ -44,7 +44,8 @@ Vidéos courtes d'échecs (TikTok @echec.et.kat et YouTube Shorts) avec deux per
 
 ## Où on en est
 
-Refonte graphique et audio en cours. Fait : personnages redessinés et animés, fonds par catégorie, moteur v2, musique et bruitages, voix choisies.
-Prochaines étapes : intégrer les voix dans les vidéos (durées calées sur les répliques, bouche synchronisée, musique qui baisse pendant les dialogues), miniature, flèches et arborescences de coups, bascule de la production du dimanche sur le moteur v2 (avec accord), auto-évaluation.
+Refonte graphique et audio en cours. Fait : personnages redessinés et animés, fonds par catégorie, moteur v2, musique et bruitages, voix intégrées (bouche synchronisée, musique atténuée), miniature automatique, flèches animées et arborescences de coups (options numérotées, branches en pâle).
+Règles de format : 45 à 60 s par vidéo, sujets riches découpés en séries « (1/3) » publiées des jours qui se suivent (voir REGLES.md).
+Prochaines étapes : bascule de la production du dimanche sur le moteur v2 avec ces règles (avec accord de Brian), auto-évaluation.
 
 Quand une décision importante est prise ici, proposer à Brian de lancer /update pour que son contexte Jarvis reste à jour.

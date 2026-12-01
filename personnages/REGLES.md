@@ -42,7 +42,16 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 ## Mise en scène
 
 - **Taille des personnages** : environ 2 fois plus grands que dans les anciennes vidéos (Maître Moustache ≈ 470 px de haut), Minouche plus petite que lui. Surveiller la zone du bas, recouverte par la légende TikTok.
-- **Flèches sur l'échiquier (à développer)** : montrer les actions des pièces avec des flèches, et à terme les **arborescences de coups** (plusieurs suites possibles depuis une même position). *(demande de Brian, 01/12/2026)*
+## Flèches et arborescences de coups
+
+**Validées** sur `apercus/fleches_test.mp4` *(01/12/2026, "c'est formidable")*. **Ce style s'applique à toutes les vidéos, toutes catégories confondues**, pas seulement aux ouvertures. Code : `generateur/moteur.py` (section flèches), exemple : `generateur/test_fleches.py`.
+- **Style** : flèche épaisse avec contour noir (comme les personnages), départ arrondi, pointe large.
+- **Cavalier** : flèche en L, qui choisit automatiquement le côté qui ne croise pas les autres flèches.
+- **Animation** : la flèche se trace du départ vers l'arrivée en 0,35 s, après les coups animés. Plusieurs flèches d'une scène arrivent l'une après l'autre (0,3 s d'écart).
+- **Couleurs** : rouge = menace ou erreur, vert = bon coup, bleu = option ou idée, orange = attention.
+- **Options d'une même position (arborescence)** : flèches bleues numérotées « 1 », « 2 », « 3 », numéro dans une pastille posée sur la case d'arrivée.
+- **Exploration d'une branche** : on joue l'option étudiée, les autres options restent visibles **en pâle** avec leur numéro, pour qu'on garde la carte des possibilités en tête.
+- **Son** : petit souffle doux à chaque flèche tracée (les flèches pâles restent muettes), puis « ding » (vert) ou « menace » (rouge) une fois à la fin. Validé.
 
 ## Miniature
 

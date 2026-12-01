@@ -1,43 +1,36 @@
-# Charte graphique de la série « Maître Moustache & Minouche » (echec.et.kat)
+# Charte de la série « Maître Moustache & Minouche » (echec.et.kat) : moteur v2
 
-Ces images de référence servent de base à toutes les vidéos. Ne pas changer l'apparence des personnages.
+**La référence complète et à jour est `personnages/REGLES.md`** (règles validées par Brian, une par une).
+Ce fichier en donne le résumé. En cas de doute, REGLES.md fait foi.
 
-## Personnages
-- **Maître Moustache** : chat **roux**, tigré de rayures orange foncé. Il a un chapeau melon noir à ruban rouge, une grande moustache blanche, un nœud papillon rouge, les yeux verts, et parfois une baguette. Il est toujours placé à droite.
-- **Minouche** : chaton persan crème, au visage plat, avec une fleur rose sur la tête et les yeux orange. Elle est toujours placée à gauche.
+## Fabriquer une vidéo
 
-Leurs expressions de référence se trouvent dans les fichiers `tpl_*.png` :
+- Copier `generateur/modele_v2.py` (un fichier par vidéo dans `generateur/`) et changer seulement : `TITRE`, `CATEGORIE`, la liste des scènes `SC` et les réglages `MINIATURE`.
+- Lancer : `python3 generateur/<video>.py <dossier_images> <video.mp4> <ffmpeg>`.
+- Le moteur (`generateur/moteur.py`) fait tout le reste : fond, titre, échiquier, flèches animées, personnages animés, voix, bouche synchronisée, musique de la catégorie, bruitages, miniature en première image.
+- **Ne jamais redessiner les personnages, ni modifier le moteur, les voix ou la musique** pour une vidéo : ces éléments sont validés par Brian.
+- Pour la description de publication, passer par `moteur.description(texte)` : elle ajoute le crédit des voix, obligatoire.
 
-| Fichier | Personnage | Expression |
-|---|---|---|
-| `tpl_3.5.png` | Minouche | elle pose une question |
-| `tpl_33.5.png` | Minouche | surprise |
-| `tpl_63.5.png` | Minouche | ravie, avec des étoiles |
-| `tpl_9.5.png` | Maître Moustache | il explique, avec sa baguette |
-| `tpl_24.5.png` | Maître Moustache | neutre |
-| `tpl_66.5.png` | Maître Moustache | content |
-| `tpl_70.5.png` | — | écran final « Abonne-toi » |
+## Scènes
 
-## Mise en page (identique pour chaque vidéo)
-- **En haut** : un cadre blanc qui contient le titre, en gras et centré. Une étiquette rose donne la catégorie : OUVERTURE, PRINCIPE, PARTIE CÉLÈBRE ou COUP DE GÉNIE.
-- **Au centre** : l'échiquier, avec un cadre en bois, des cases beige et brun, et les coordonnées affichées.
-  - Les coups sont animés.
-  - Les cases de départ et d'arrivée sont dorées.
-  - Les menaces sont en rouge, les bonnes idées en vert.
-- **En bas** : une bulle de dialogue **blanche**, avec le texte en **noir**, et une pointe tournée vers le personnage qui parle.
-- **Étiquettes de nom au-dessus des bulles**, dans la couleur du personnage :
-  - Minouche : **rose** (252, 92, 160) ;
-  - Maître Moustache : **bleu** (31, 95, 191).
-- **Fin de vidéo** : un cadre rose « Abonne-toi pour la prochaine leçon ! @echec.et.kat ».
-- **Musique** : piano doux.
-- **Rythme** : environ 20 % plus rapide que les premières vidéos.
-  - Une bulle reste affichée 3,5 à 4,5 secondes.
-  - Le déplacement d'une pièce dure environ 0,45 seconde.
-  - Le temps gagné sert à ajouter du contenu, en restant entre 55 et 75 secondes au total.
-  - Dans `generateur/berger.py`, c'est la constante `RYTHME = 0.8`.
+`(code, texte, durée, position, coups animés, cases dorées, cases rouges, flèches)`
+- codes : `MQ` Minouche pose une question, `MS` Minouche surprise, `MH` Minouche ravie, `MT` Maître Moustache explique (baguette), `MN` Maître Moustache neutre, `MMH` Maître Moustache content, `CTA` écran de fin.
+- La durée indiquée ne sert que sans voix : avec les voix, chaque scène dure le temps de la réplique.
+- Flèches : `(départ, arrivée, couleur)` ou `(départ, arrivée, couleur, "1")`. Couleurs : `RED` menace ou erreur, `GREEN` bon coup, `BLEU_F` option ou idée, `ORANGE` attention, `pale(couleur)` option déjà vue. Exemple d'arborescence : `generateur/test_fleches.py`.
 
-## Outils
-- `generateur/berger.py` : modèle de générateur qui applique cette charte. On peut s'en servir de base pour une nouvelle vidéo.
-- `generateur/moustache_roux.py` : remet Maître Moustache en roux sur une vidéo ou une image.
-- `generateur/etiquette_bleue.py` : passe l'étiquette « Maître Moustache » en bleu sur une vidéo ou une image.
-- `r_a.png` et `r_b.png` : images de référence qui servent à reconstituer l'échiquier vide.
+## Format
+
+- **45 à 60 secondes** par vidéo, voix comprises. Trop long : raccourcir les répliques ou découper le sujet en série.
+- **Séries** : numéro dans le titre, ex. « Partie italienne (1/3) », pastille « 1/3 » sur la miniature (`partie="1/3"`). Minouche annonce la suite à la fin de chaque partie sauf la dernière. Parties publiées des jours qui se suivent, dans l'ordre.
+- Une réplique trop longue est coupée en deux bulles (3 lignes maximum).
+- Chaque vidéo commence par Minouche : « Maître Moustache, Maître Moustache, comment… » suivi de la question du jour.
+- MP4 H.264 + AAC, 1080x1920, 30 fps.
+
+## Personnages (ne jamais changer leur apparence)
+
+- **Maître Moustache** : chat roux tigré, chapeau melon noir à ruban rouge, grande moustache blanche, nœud papillon rouge, yeux verts, baguette quand il explique. À droite. Étiquette de nom bleue (31, 95, 191). Voix Piper « upmc », locuteur « pierre ».
+- **Minouche** : chaton persan crème, fleur rose, yeux orange, à 82 % de la taille de Maître Moustache. À gauche. Étiquette de nom rose (252, 92, 160). Voix Piper « siwis », réglage « prononcé ».
+
+## Anciens fichiers
+
+`generateur/berger.py`, `moustache_roux.py`, `etiquette_bleue.py` et les images `tpl_*.png` appartiennent à l'ancien système. Ils ne servent plus pour les nouvelles vidéos. Les images `r_a.png`, `r_b.png` et `tpl_0.5.png` restent utilisées par le moteur v2 pour l'échiquier et les pièces : ne pas les supprimer.

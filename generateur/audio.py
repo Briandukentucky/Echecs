@@ -86,8 +86,20 @@ def son_fin():
     return out
 
 
+def son_trait():
+    """Flèche qui se trace : petit souffle doux qui glisse vers l'aigu."""
+    rng = np.random.default_rng(3)
+    t = _t(0.3)
+    bruit = rng.normal(0, 1, len(t))
+    # filtre passe-bande glissant, fait simplement : bruit modulé par une sinusoïde qui monte
+    f = 600 + 1800 * (t / t[-1])
+    s = bruit * np.sin(2 * np.pi * np.cumsum(f) / SR)
+    env = np.minimum(1, t / 0.05) * np.minimum(1, (t[-1] - t) / 0.12)
+    return 0.05 * s * env
+
+
 SONS = {"coup": son_coup, "prise": son_prise, "ding": son_ding, "menace": son_menace,
-        "pop": son_pop, "surprise": son_surprise, "fin": son_fin}
+        "pop": son_pop, "surprise": son_surprise, "fin": son_fin, "trait": son_trait}
 
 
 # ------------------------------------------------------------------ piano doux
