@@ -24,6 +24,7 @@ PERSOS = {
 CREDIT_VOIX = ("Voix : synthèse Piper. Minouche : SIWIS (CC BY 4.0). "
                "Maître Moustache : UPMC « pierre » (CC BY-SA 4.0).")
 SEUIL = 0.75        # en dessous : articulation jugée insuffisante, la réplique est signalée
+VERSION_CONTROLE = 2  # à augmenter quand le contrôle change : les voix en cache sont alors refaites
 
 
 def dire(qui, texte, sortie, vitesse=None):
@@ -49,11 +50,24 @@ def dire(qui, texte, sortie, vitesse=None):
 _modele = None
 
 
+# Pour comparer ce qui est dit et ce qui est compris, une même chose écrite de deux façons compte pareil :
+# « effe » = « f », « 4 » = « quatre ». Sans ça, de bonnes répliques étaient jugées mal articulées
+# et ralenties pour rien.
+LETTRES = {"a": "a", "bé": "b", "cé": "c", "dé": "d", "effe": "f", "ef": "f", "gé": "g", "ache": "h", "hache": "h"}
+
+
 def _mots(t):
+    from diction import NOMBRES
     t = t.lower().replace("’", "'")
     t = re.sub(r"[^a-zàâäéèêëîïôöùûüç0-9' -]", " ", t)
     t = t.replace("'", " ").replace("-", " ")
-    return [m for m in t.split() if m]
+    mots = []
+    for m in t.split():
+        if m.isdigit():
+            mots += NOMBRES.get(m, m).replace("-", " ").split()
+        else:
+            mots.append(LETTRES.get(m, m))
+    return mots
 
 
 def verifier(wav, texte):

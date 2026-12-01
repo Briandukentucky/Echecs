@@ -1,5 +1,5 @@
-# Bande son des vidéos echec.et.kat : bruitages + piano doux, entièrement générés par le code
-# (aucun son téléchargé, aucun droit d'auteur).
+# Bande son des vidéos echec.et.kat : bruitages + musique + voix, entièrement générés par le code
+# (aucun son téléchargé, aucun droit d'auteur). La musique baisse pendant les dialogues.
 #
 # bande_son(evenements, duree, chemin_wav) écrit un WAV stéréo 44,1 kHz.
 # evenements : liste de (temps_en_secondes, type) avec type parmi :
@@ -124,12 +124,46 @@ def piano(duree, vol=0.06):
 
 # ------------------------------------------------------------------ mixage
 
-def bande_son(evenements, duree, chemin_wav, musique=True, categorie="OUVERTURE", graine=0):
+ATTENUATION = 0.35     # pendant les dialogues, la musique descend à 35 % de son volume (environ -9 dB)
+VOL_VOIX = 0.9
+
+
+def _lire_wav(chemin):
+    """WAV 16 bits -> signal mono 44,1 kHz entre -1 et 1."""
+    with wave.open(chemin) as w:
+        nc, sr = w.getnchannels(), w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32768
+    if nc > 1:
+        x = x.reshape(-1, nc).mean(axis=1)
+    assert sr == SR, f"fréquence inattendue {sr} pour {chemin}"
+    return x
+
+
+def courbe_musique(voix, n):
+    """Volume de la musique (1 = normal) : baisse en douceur autour de chaque réplique."""
+    masque = np.zeros(n)
+    for t, _, d in voix:
+        masque[max(0, int((t - 0.15) * SR)):max(0, int((t + d + 0.2) * SR))] = 1.0
+    k = int(0.25 * SR)                         # transitions de 0,25 s, pas de coupure brutale
+    c = np.concatenate([[0], np.cumsum(np.pad(masque, (k // 2, k - k // 2), mode="edge"))])
+    lisse = (c[k:] - c[:-k])[:n] / k
+    return 1 - (1 - ATTENUATION) * lisse
+
+
+def bande_son(evenements, duree, chemin_wav, musique=True, categorie="OUVERTURE", graine=0, voix=()):
+    """voix : liste de (début en secondes, chemin du WAV, durée)."""
     mix = np.zeros(int(SR * duree) + SR)
     if musique:
         import musique as MU
-        p = MU.musique(categorie, duree, graine)
+        p = MU.musique(categorie, duree, graine)[:len(mix)]
+        if voix:
+            p = p * courbe_musique(voix, len(p))
         mix[:len(p)] += p
+    for t, chemin, _ in voix:
+        s = VOL_VOIX * _lire_wav(chemin)
+        k = int(t * SR)
+        if k < len(mix):
+            mix[k:k + len(s)] += s[:len(mix) - k]
     for t, typ in evenements:
         s = SONS[typ]()
         k = int(t * SR)

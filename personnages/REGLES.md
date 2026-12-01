@@ -74,6 +74,18 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 - **Maître Moustache** : voix « upmc », locuteur « pierre », vitesse 1,05, -1 demi-ton. **Choisie par Brian.** Articulation mesurée 0,67, contre 0,30 pour l'ancienne voix mls n°52, écartée car incompréhensible en fin de dialogue. *(01/12/2026)*
 - **Les personnages doivent articuler correctement** : chaque réplique est réécoutée par une reconnaissance vocale (Vosk) et comparée au texte. Sous 75 % de correspondance, elle est refaite plus lentement, puis signalée si ça ne suffit pas. *(consigne de Brian, 01/12/2026)*
 - **La notation d'échecs est lue en français parlé** : « 3.Dh5 » est dit « trois, dame ache cinq ». La bulle garde la notation normale.
+- **Voix intégrées aux vidéos : validé** sur `apercus/berger_v2_voix.mp4` *(01/12/2026, "c'est top")* :
+  - la durée de chaque scène suit la réplique (début 0,3 s après la bulle, 0,5 s de silence après, au moins 1 s pour voir les coups) ;
+  - la bouche suit le volume réel de la voix ;
+  - la musique descend à 35 % de son volume pendant les dialogues, avec des transitions douces de 0,25 s.
+- **Contrôle d'articulation** : « effe » = « f », « 4 » = « quatre » pour la comparaison (évitait de fausses alertes qui ralentissaient les voix). Les répliques encore signalées sur la vidéo test ont été écoutées par Brian et jugées bonnes : le petit modèle Vosk se trompe souvent sur les phrases courtes de Minouche et les suites de coups. *(01/12/2026)*
+
+## Durée et découpage des sujets
+
+- **Avec les voix, les vidéos sont plus longues** (le berger passe d'environ 50 s à 76 s). On ne rogne pas la voix : **ce sont les scripts qui s'adaptent**, avec des répliques plus courtes. *(décision de Brian, 01/12/2026)*
+- **Un sujet trop riche est découpé en plusieurs vidéos (série en plusieurs parties)**, par exemple les différentes branches d'une ouverture. *(décision de Brian, 01/12/2026)*
+- **Durée cible : 45 à 60 s par vidéo**, voix comprises. Au-delà, raccourcir les répliques ou découper le sujet. *(01/12/2026)*
+- **Séries** : le numéro est dans le titre, par exemple « Partie italienne (1/3) ». À la fin de chaque partie sauf la dernière, Minouche annonce la suite. Les parties sont publiées **des jours qui se suivent**, dans l'ordre. *(01/12/2026)*
 
 ## Textes
 

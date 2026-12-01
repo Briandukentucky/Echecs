@@ -245,23 +245,96 @@ def _clin(t, decal):
     return max(0.0, 1 - u)
 
 
-def personnages(img, code, t, parle):
+def personnages(img, code, t, bouche):
+    """bouche : ouverture de la bouche (0 à 1) du personnage qui parle."""
     qui, e_min, e_mou = CODES[code]
-    pm = N.render(e_min, clignement=_clin(t, 0.0), bouche=_bouche(t) if (qui == "min" and parle) else 0.0,
+    pm = N.render(e_min, clignement=_clin(t, 0.0), bouche=bouche if qui == "min" else 0.0,
                   souffle=math.sin(2 * math.pi * t / 2.8), t=t, taille=HM)
-    po = M.render(e_mou, clignement=_clin(t, 1.1), bouche=_bouche(t) if (qui == "mou" and parle) else 0.0,
+    po = M.render(e_mou, clignement=_clin(t, 1.1), bouche=bouche if qui == "mou" else 0.0,
                   souffle=math.sin(2 * math.pi * t / 3.2 + 1), t=t, taille=HP)
     img.paste(pm, POS_MIN, pm)
     img.paste(po, POS_MOU, po)
 
 
+# ------------------------------------------------------------------ voix
+
+DEBUT_VOIX = 0.3        # la voix démarre 0,3 s après l'apparition de la bulle (après le « pop »)
+MARGE_VOIX = 0.5        # petit silence après la réplique avant la scène suivante
+TENUE_COUPS = 1.0       # temps minimum pour regarder la position après le dernier coup animé
+CACHE_VOIX = os.path.join(RACINE, "cache", "voix")
+DUREE_MIN, DUREE_MAX = 45, 60   # durée cible d'une vidéo avec les voix (décision de Brian, 01/12/2026)
+
+
+def enveloppe(wav):
+    """Ouverture de la bouche image par image (0 à 1), d'après le volume de la voix."""
+    import wave
+    import numpy as np
+    with wave.open(wav) as w:
+        sr, nc = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32768
+    if nc > 1:
+        x = x.reshape(-1, nc).mean(axis=1)
+    pas = sr // FPS
+    n = int(math.ceil(len(x) / pas))
+    x = np.pad(x, (0, n * pas - len(x)))
+    rms = np.sqrt((x.reshape(n, pas) ** 2).mean(axis=1))
+    sonore = rms[rms > 0.01]
+    ref = np.percentile(sonore, 90) if len(sonore) else 1.0
+    v = np.clip((rms / ref - 0.12) / 0.75, 0, 1)
+    return np.convolve(v, [0.25, 0.5, 0.25], mode="same")     # lissage : la bouche ne « claque » pas
+
+
+def preparer_voix(scenes):
+    """Fabrique (ou reprend du cache) la voix de chaque réplique, avec contrôle de l'articulation.
+    Renvoie une liste alignée sur scenes : None (pas de réplique) ou un dict
+    (wav, duree, score, compris, ok, enveloppe)."""
+    import hashlib, json
+    import voix as V
+    os.makedirs(CACHE_VOIX, exist_ok=True)
+    res = []
+    for code, txt, *_ in scenes:
+        qui = CODES[code][0]
+        if not (qui and txt):
+            res.append(None)
+            continue
+        cle = json.dumps([qui, txt, V.PERSOS[qui], V.SEUIL, V.VERSION_CONTROLE], sort_keys=True, ensure_ascii=False)
+        nom = hashlib.sha1(cle.encode("utf-8")).hexdigest()[:16]
+        wav, info = os.path.join(CACHE_VOIX, nom + ".wav"), os.path.join(CACHE_VOIX, nom + ".json")
+        if os.path.exists(wav) and os.path.exists(info):
+            with open(info, encoding="utf-8") as f:
+                r = json.load(f)
+        else:
+            r = V.dire_et_verifier(qui, txt, wav)
+            with open(info, "w", encoding="utf-8") as f:
+                json.dump(r, f, ensure_ascii=False)
+        r.update(wav=wav, enveloppe=enveloppe(wav))
+        etat = "ok" if r["ok"] else "À VÉRIFIER PAR BRIAN"
+        print(f"  voix {qui:3} {r['duree']:4.1f} s  articulation {r['score']:.2f} {etat} : {txt}", flush=True)
+        res.append(r)
+    return res
+
+
+def minutage(scenes, voix=None):
+    """Nombre d'images de chaque scène. Avec les voix, la durée suit la réplique
+    (et laisse le temps de voir les coups animés)."""
+    MV, out = 0.55 * RYTHME, []
+    for i, (code, txt, dur, pos, moves, *_r) in enumerate(scenes):
+        v = voix[i] if voix else None
+        if v:
+            s = max(DEBUT_VOIX + v["duree"] + MARGE_VOIX, 0.25 + len(moves) * MV + TENUE_COUPS)
+            out.append(int(math.ceil(s * FPS)))
+        else:
+            out.append(int(round(dur * RYTHME * FPS)))
+    return out
+
+
 # ------------------------------------------------------------------ son
 
-def evenements(scenes):
+def evenements(scenes, minu=None):
     """Moments des bruitages, calculés avec exactement le même minutage que produire()."""
+    minu = minu or minutage(scenes)
     ev, T, MV = [], 0.0, 0.55 * RYTHME
-    for code, txt, dur, pos, moves, hl, red, arrs in scenes:
-        frames = int(round(dur * RYTHME * FPS))
+    for (code, txt, dur, pos, moves, hl, red, arrs), frames in zip(scenes, minu):
         if code == "CTA":
             ev.append((T + 0.1, "fin"))
         elif txt:
@@ -279,12 +352,19 @@ def evenements(scenes):
     return ev, T
 
 
-def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", musique=True):
-    """Assemble les images de out_dir en MP4 avec la bande son (bruitages + musique de la catégorie)."""
+def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", musique=True, voix=None, minu=None):
+    """Assemble les images de out_dir en MP4 avec la bande son
+    (bruitages + musique de la catégorie + voix, la musique baisse pendant les dialogues)."""
     import audio, musique as MU
-    ev, duree = evenements(scenes)
+    minu = minu or minutage(scenes, voix)
+    ev, duree = evenements(scenes, minu)
+    pistes, T = [], 0.0
+    for i, frames in enumerate(minu):
+        if voix and voix[i]:
+            pistes.append((T + DEBUT_VOIX, voix[i]["wav"], voix[i]["duree"]))
+        T += frames / FPS
     wav = os.path.join(out_dir, "bande_son.wav")
-    audio.bande_son(ev, duree, wav, musique, categorie, MU.graine(titre))
+    audio.bande_son(ev, duree, wav, musique, categorie, MU.graine(titre), voix=pistes)
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(out_dir, "f%05d.png"),
                     "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
@@ -301,15 +381,25 @@ def description(texte):
     return texte if CREDIT_VOIX in texte else f"{texte}\n\n{CREDIT_VOIX}"
 
 
-def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None):
+def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True):
     """Écrit une image PNG par trame dans out_dir (comme berger.py).
-    Si mp4 et ffmpeg sont donnés, assemble aussi la vidéo (sans son)."""
+    voix=True : les personnages parlent (Piper), la durée des scènes suit les répliques
+    et la bouche suit la voix. Si mp4 et ffmpeg sont donnés, assemble aussi la vidéo avec le son.
+    Renvoie (nombre d'images, liste des voix ou None)."""
     assert categorie in CATEGORIES, f"catégorie inconnue : {categorie}"
     os.makedirs(out_dir, exist_ok=True)
+    V = preparer_voix(scenes) if voix else None
+    if V and not all(v["ok"] for v in V if v):
+        print("ATTENTION : au moins une réplique est mal articulée, à faire écouter à Brian.")
+    minu = minutage(scenes, V)
+    total = sum(minu) / FPS
+    if total > DUREE_MAX:
+        print(f"ATTENTION : vidéo de {total:.0f} s, la cible est {DUREE_MIN}-{DUREE_MAX} s. "
+              "Raccourcir les répliques ou découper le sujet en série (REGLES.md).")
     titre_cal = calque_titre(titre, categorie)
     n, T, MV = 0, 0.0, 0.55 * RYTHME
-    for code, txt, dur, pos, moves, hl, red, arrs in scenes:
-        frames = int(round(dur * RYTHME * FPS))
+    for i, (code, txt, dur, pos, moves, hl, red, arrs) in enumerate(scenes):
+        frames, v = minu[i], (V[i] if V else None)
         seq, t_ = [], 0.25
         for m in moves:
             seq.append((t_, m)); t_ += MV
@@ -331,8 +421,13 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None):
             img.paste(titre_cal, (0, 0), titre_cal)
             echiquier(img, cur, hl=(list(hl) if fin else []) + lasthl, red=red if fin else [],
                       arrows=arrs if fin else [], moving=moving)
-            parle = qui is not None and txt and tl < frames / FPS - 0.4
-            personnages(img, code, tg, parle)
+            if v:                                   # bouche calée sur le volume de la voix
+                kv = int(round((tl - DEBUT_VOIX) * FPS))
+                bouche = float(v["enveloppe"][kv]) if 0 <= kv < len(v["enveloppe"]) else 0.0
+            else:                                   # sans voix : mouvement de bouche imité
+                parle = qui is not None and txt and tl < frames / FPS - 0.4
+                bouche = _bouche(tg) if parle else 0.0
+            personnages(img, code, tg, bouche)
             if code == "CTA":
                 ecran_fin(img)
             elif txt:
@@ -344,5 +439,5 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None):
         T += frames / FPS
     print("frames", n, "durée", round(n / FPS, 1))
     if mp4 and ffmpeg:
-        assembler(scenes, out_dir, mp4, ffmpeg, categorie, titre)
-    return n
+        assembler(scenes, out_dir, mp4, ffmpeg, categorie, titre, voix=V, minu=minu)
+    return n, V

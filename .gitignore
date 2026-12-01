@@ -13,6 +13,9 @@
 __pycache__/
 *.pyc
 
+# Voix déjà fabriquées (recréées automatiquement si besoin)
+cache/
+
 # Fichiers système inutiles
 desktop.ini
 Thumbs.db
