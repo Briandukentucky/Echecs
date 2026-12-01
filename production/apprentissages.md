@@ -21,6 +21,7 @@ Tenu par la tâche du dimanche. Lu AVANT de choisir les sujets et d'écrire les 
 - Prudence avec peu de données : une tendance n'est retenue qu'avec au moins 3 vidéos de chaque côté, sinon elle est notée « à confirmer ».
 - Comparer l'ancien système (sans voix) et le moteur v2 seulement à titre indicatif : trop de choses ont changé en même temps.
 - Une seule ou deux modifications de contenu par semaine, pour savoir ensuite ce qui a eu de l'effet.
+- **Concurrence** (demande de Brian, 02/12/2026) : chaînes YouTube d'échecs, notamment générées par IA, ajoutées par Brian dans Metricool (section Concurrents). On compare chaque vidéo concurrente à la moyenne de sa propre chaîne pour repérer ce qui marche (sujets, titres, accroches, longueur). On s'en inspire pour des idées et des tendances, **jamais pour copier** : aucun titre, script, visuel ou personnage repris tel quel. Metricool ne suit pas les concurrents sur TikTok.
 
 ## Entrées
 
