@@ -1,0 +1,27 @@
+# Journal d'apprentissages de l'auto-évaluation (echec.et.kat)
+
+Tenu par la tâche du dimanche. Lu AVANT de choisir les sujets et d'écrire les scripts, complété à chaque production.
+
+## Cadre fixé par Brian (01/12/2026)
+
+**Claude applique seul (contenu)** :
+- choix des sujets et répartition entre catégories (toujours au moins une vidéo par catégorie) ;
+- accroches, titres, légendes, première réplique de Minouche, accroche de la miniature ;
+- durée visée à l'intérieur de la plage 45 à 60 s ;
+- recours aux séries (au plus une par semaine) ;
+- façon d'expliquer : nombre de coups montrés, usage des flèches et des options numérotées, rythme des répliques.
+
+**Claude propose seulement, sans appliquer (règles)** : tout ce qui touche aux personnages, aux voix, à la musique, aux bruitages, au fond, à la mise en page, à la miniature (hors texte de l'accroche), au moteur, aux règles de `personnages/REGLES.md`, à la plage de durée, au nombre de vidéos ou aux horaires. Ces propositions vont dans le compte rendu du dimanche, section « Ce que j'ai appris cette semaine ».
+
+## Méthode
+
+- Statistiques TikTok par vidéo (Metricool) : vues (TKPO07), taux de visionnage complet (TKPO13), temps moyen regardé (TKPO15), likes (TKPO08), commentaires (TKPO09), partages (TKPO10), part des vues venant du fil « Pour toi » (TKPO16), durée (TKPO06).
+- Indicateur principal : **taux de visionnage complet** et **temps moyen regardé rapporté à la durée** (est-ce que les gens restent ?). Les vues dépendent beaucoup du hasard de l'algorithme.
+- Ne comparer que des vidéos publiées depuis au moins 3 jours (les plus récentes n'ont pas fini de circuler).
+- Prudence avec peu de données : une tendance n'est retenue qu'avec au moins 3 vidéos de chaque côté, sinon elle est notée « à confirmer ».
+- Comparer l'ancien système (sans voix) et le moteur v2 seulement à titre indicatif : trop de choses ont changé en même temps.
+- Une seule ou deux modifications de contenu par semaine, pour savoir ensuite ce qui a eu de l'effet.
+
+## Entrées
+
+(La première entrée sera écrite par la production du 06/12/2026.)
