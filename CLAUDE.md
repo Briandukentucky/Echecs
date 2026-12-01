@@ -47,6 +47,6 @@ Vidéos courtes d'échecs (TikTok @echec.et.kat et YouTube Shorts) avec deux per
 Refonte graphique et audio en cours. Fait : personnages redessinés et animés, fonds par catégorie, moteur v2, musique et bruitages, voix intégrées (bouche synchronisée, musique atténuée), miniature automatique, flèches animées et arborescences de coups (options numérotées, branches en pâle).
 Règles de format : 45 à 60 s par vidéo, sujets riches découpés en séries « (1/3) » publiées des jours qui se suivent (voir REGLES.md).
 **Production du dimanche basculée sur le moteur v2 le 01/12/2026** (accord de Brian), première production le 06/12. Consignes de la tâche cloud : `production/consigne_dimanche_v2.txt` (actuelle) et `production/consigne_dimanche_v1_ancien_moteur.txt` (pour revenir en arrière). Le cloud bloque les téléchargements (pypi.org, etc.) : Piper, les voix et Vosk sont rangés dans `outils/binaires/` et installés par `outils/installer_voix.sh`, testé avec succès dans le cloud.
-Prochaine étape : auto-évaluation.
+**Auto-évaluation active depuis le 02/12/2026** (consigne `production/consigne_dimanche_v3.txt`) : contrôle qualité automatique (`outils/controle_qualite.py`), analyse des statistiques TikTok et de la concurrence YouTube (Metricool), journal `production/apprentissages.md`. Claude applique seul les changements de contenu, propose à Brian tout ce qui touche aux règles.
 
 Quand une décision importante est prise ici, proposer à Brian de lancer /update pour que son contexte Jarvis reste à jour.
