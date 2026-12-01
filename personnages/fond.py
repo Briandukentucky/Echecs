@@ -36,17 +36,23 @@ BULLES = [dict(x=_rng.uniform(0, W), y=_rng.uniform(0, H), r=_rng.uniform(10, 46
                v=_rng.uniform(8, 22), ph=_rng.uniform(0, 6.28), a=_rng.randint(40, 85)) for _ in range(26)]
 
 
+def _sprite(b):
+    """Bulle floue préparée une seule fois (rapide : pas de flou à chaque image)."""
+    if "spr" not in b:
+        r, m = int(b["r"]), 8
+        spr = Image.new("RGBA", (2 * (r + m), 2 * (r + m)), (0, 0, 0, 0))
+        ImageDraw.Draw(spr).ellipse([m, m, m + 2 * r, m + 2 * r], fill=(255, 255, 255, b["a"]))
+        b["spr"] = spr.filter(ImageFilter.GaussianBlur(3))
+    return b["spr"]
+
+
 def fond(categorie="OUVERTURE", t=0.0):
     img = _degrade(categorie).copy()
-    calque = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(calque)
     for b in BULLES:
         y = (b["y"] - b["v"] * t) % (H + 120) - 60            # montée lente, puis retour en bas
         x = b["x"] + 14 * math.sin(t * 0.35 + b["ph"])        # léger balancement
-        r = b["r"]
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, b["a"]))
-    calque = calque.filter(ImageFilter.GaussianBlur(3))
-    img.paste(calque, (0, 0), calque)
+        spr = _sprite(b)
+        img.paste(spr, (int(x - spr.width / 2), int(y - spr.height / 2)), spr)
     return img
 
 

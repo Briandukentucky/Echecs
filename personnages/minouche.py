@@ -55,9 +55,9 @@ def poly(d, p, fill, ol=OL, w=LW):
 
 
 def line(d, p, col, w):
-    d.line(pts(p), fill=col, width=sw(w), joint="curve")
-    for x, y in (p[0], p[-1]):
-        r = w / 2
+    d.line(pts(p), fill=col, width=sw(w))
+    r = w / 2
+    for x, y in p:
         d.ellipse([s(x - r), s(y - r), s(x + r), s(y + r)], fill=col)
 
 
@@ -222,7 +222,12 @@ def calque_extras(img, expression, t):
     bob = 0.0 if t is None else 4 * math.sin(2 * math.pi * t / 1.2)
     if expression in ("question", "surprise"):
         ch, col = ("?", FL) if expression == "question" else ("!", YE)
-        f = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", s(100))
+        f = None
+        for chemin in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+            try:
+                f = ImageFont.truetype(chemin, sw(100)); break
+            except OSError:
+                pass
         d.text((s(404), s(128 + bob)), ch, font=f, fill=col, stroke_width=sw(5), stroke_fill=OL, anchor="mm")
     elif expression == "ravie":
         etoile(d, 30, 126 + bob, 26, YE)
@@ -230,7 +235,7 @@ def calque_extras(img, expression, t):
         etoile(d, 40, 336 + bob, 18, YE)
 
 
-def render(expression="neutre", clignement=0.0, bouche=0.0, souffle=0.0, t=None, extras=True):
+def render(expression="neutre", clignement=0.0, bouche=0.0, souffle=0.0, t=None, extras=True, taille=None):
     img = Image.new("RGBA", (sw(500), sw(560)), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     dy = -3 * souffle
@@ -242,7 +247,8 @@ def render(expression="neutre", clignement=0.0, bouche=0.0, souffle=0.0, t=None,
     calque_visage(d, expression, clignement, bouche, dy)
     if extras:
         calque_extras(img, expression, t)
-    return img.resize((W, H), Image.LANCZOS)
+    cible = (int(W * taille / H), taille) if taille else (W, H)
+    return img.resize(cible, Image.BOX)
 
 
 if __name__ == "__main__":

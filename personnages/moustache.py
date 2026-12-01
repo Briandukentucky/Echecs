@@ -72,9 +72,10 @@ def poly(d, p, fill, ol=OL, w=LW):
 
 
 def line(d, p, col, w):
-    d.line(pts(p), fill=col, width=s(w), joint="curve")
-    for x, y in (p[0], p[-1]):
-        r = w / 2
+    # trait épais aux jointures arrondies : segments + un disque à chaque point (bien plus rapide que joint="curve")
+    d.line(pts(p), fill=col, width=int(s(w)))
+    r = w / 2
+    for x, y in p:
         d.ellipse([s(x - r), s(y - r), s(x + r), s(y + r)], fill=col)
 
 
@@ -122,24 +123,30 @@ def oeil(img, cx, cy, expression, clignement):
         # yeux plissés de bonheur (arcs vers le haut)
         d.arc([s(cx - 34), s(cy - 16), s(cx + 34), s(cy + 30)], 200, 340, fill=OL, width=s(9))
         return
-    # paupière : 0.42 = regard mi-clos de maître, 1 = fermé
-    lid = 0.42 + (1 - 0.42) * clignement
+    # paupière : 0.42 = regard mi-clos de maître, 0 = grand ouvert (il explique), 1 = fermé
+    base = 0.0 if expression == "explique" else 0.42
+    lid = base + (1 - base) * clignement
     if lid >= 0.97:
         line(d, [(cx - rx + 4, cy + 6), (cx + rx - 4, cy + 6)], OL, 8)
         return
-    eye = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    # petite image limitée à l'œil (rapide), collée ensuite à travers un masque en ellipse
+    m = 4
+    lx, ly = rx + m, ry + m
+    eye = Image.new("RGB", (int(s(2 * lx)), int(s(2 * ly))), OR)
     e = ImageDraw.Draw(eye)
-    ell(e, cx, cy, rx, ry, GRN, None)
-    e.ellipse([s(cx - 8), s(cy - 26), s(cx + 8), s(cy + 26)], fill=OL)          # pupille fendue
-    e.ellipse([s(cx + 12), s(cy - 4), s(cx + 22), s(cy + 6)], fill=WH)          # reflet
+    ylid_l = ly - ry + 2 * ry * lid
+    e.rectangle([0, s(ylid_l), s(2 * lx), s(2 * ly)], fill=GRN)
+    e.ellipse([s(lx - 8), s(ly - 26), s(lx + 8), s(ly + 26)], fill=OL)          # pupille fendue
+    e.ellipse([s(lx + 12), s(ly - 4), s(lx + 22), s(ly + 6)], fill=WH)          # reflet
+    e.rectangle([0, 0, s(2 * lx), s(ylid_l)], fill=OR)                           # paupière
+    mask = Image.new("L", eye.size, 0)
+    ImageDraw.Draw(mask).ellipse([s(lx - rx), s(ly - ry), s(lx + rx), s(ly + ry)], fill=255)
+    img.paste(eye, (int(s(cx - lx)), int(s(cy - ly))), mask)
     ylid = cy - ry + 2 * ry * lid
-    e.rectangle([s(cx - rx - 2), s(cy - ry - 2), s(cx + rx + 2), s(ylid)], fill=OR)
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).ellipse([s(cx - rx), s(cy - ry), s(cx + rx), s(cy + ry)], fill=255)
-    img.paste(eye, (0, 0), Image.composite(eye, Image.new("RGBA", img.size), mask).split()[3])
     d.ellipse([s(cx - rx), s(cy - ry), s(cx + rx), s(cy + ry)], outline=OL, width=s(6))
-    half = rx * math.sqrt(max(0.0, 1 - ((ylid - cy) / ry) ** 2))
-    line(d, [(cx - half - 6, ylid), (cx + half + 6, ylid)], OL, 8)
+    if lid > 0.05:
+        half = rx * math.sqrt(max(0.0, 1 - ((ylid - cy) / ry) ** 2))
+        line(d, [(cx - half - 6, ylid), (cx + half + 6, ylid)], OL, 8)
 
 
 def calque_tete(img, expression, clignement, bouche, dy):
@@ -196,18 +203,41 @@ def calque_tete(img, expression, clignement, bouche, dy):
     d.arc([s(276), s(144 + dy), s(366), s(234 + dy)], 210, 255, fill=(150, 146, 152), width=s(7))
 
 
+def calque_baguette(d, t, parle):
+    """Patte blanche levée à droite, baguette en bois au bout doré.
+    Quand il parle, la baguette accompagne ses mots par de petits mouvements."""
+    px, py = 548, 560
+    ang = math.radians(-62)
+    if t is not None:
+        ang += math.radians(5 if parle else 1.5) * math.sin(2 * math.pi * (1.1 if parle else 0.3) * t)
+    L = 290
+    tx, ty = px + L * math.cos(ang), py + L * math.sin(ang)
+    line(d, [(px, py), (tx, ty)], OL, 14 + 2 * 5)
+    line(d, [(px, py), (tx, ty)], (156, 98, 46), 14)
+    ell(d, tx, ty, 9, 9, YE_TIP, w=4)
+    ell(d, px, py, 38, 38, WH)
+
+
+YE_TIP = (246, 206, 40)
+
+
 def render(expression="neutre", clignement=0.0, bouche=0.0, souffle=0.0, queue=0.0, taille=None, t=None):
+    """expression : "neutre" | "content" | "explique" (yeux grands ouverts + baguette)."""
     img = Image.new("RGBA", (s(W), s(H)), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     dy = -4 * souffle
     calque_queue(d, queue, t)
+    if expression == "explique":
+        # bras levé : dessiné avant le corps pour que sa base soit cachée (règle n°1, pas de partie détachée)
+        line(d, [(462, 648), (548, 560)], OL, 46 + 2 * LW)
+        line(d, [(462, 648), (548, 560)], OR, 46)
     calque_corps(d)
     calque_noeud(d, dy * 0.5)
     calque_tete(img, expression, clignement, bouche, dy)
-    out = img.resize((W, H), Image.LANCZOS)
-    if taille:
-        out = out.resize((int(W * taille / H), taille), Image.LANCZOS)
-    return out
+    if expression == "explique":
+        calque_baguette(ImageDraw.Draw(img), t, bouche > 0.05)
+    cible = (int(W * taille / H), taille) if taille else (W, H)
+    return img.resize(cible, Image.BOX)                # une seule réduction (filtre BOX : rapide et adapté au suréchantillonnage)
 
 
 if __name__ == "__main__":
@@ -224,6 +254,15 @@ if __name__ == "__main__":
     cmp_ = Image.new("RGB", (2 * W + 40, H), (255, 255, 255))
     cmp_.paste(old, (0, 0)); cmp_.paste(new, (W + 40, 0))
     cmp_.save(os.path.join(ap, "moustache_comparaison.png"))
+    # 1 bis. comparaison de l'expression « il explique, avec sa baguette »
+    old = Image.open(os.path.join(here, "..", "charte", "tpl_9.5.png")).convert("RGB")
+    old = old.crop((650, 1390, 900, 1670)).resize((W, H), Image.LANCZOS)
+    im = render("explique", bouche=0.7, t=0.0)
+    new = Image.new("RGB", (W, H), bg)
+    new.paste(im, (0, 0), im)
+    cmp_ = Image.new("RGB", (2 * W + 40, H), (255, 255, 255))
+    cmp_.paste(old, (0, 0)); cmp_.paste(new, (W + 40, 0))
+    cmp_.save(os.path.join(ap, "moustache_explique.png"))
     # 2. planche des états d'animation
     etats = [("neutre", {}), ("clignement", {"clignement": 1}), ("parle", {"bouche": 1}),
              ("content", {"expression": "content"}), ("souffle+queue", {"souffle": 1, "queue": 1})]

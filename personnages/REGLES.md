@@ -16,6 +16,7 @@ Chaque règle vient d'une remarque ou d'une validation de Brian.
 - **Oreilles** : base cachée derrière le crâne, bordure rousse autour de l'intérieur rose. *(01/12/2026)*
 
 - **Queue** : arrondie et souple (remplace le zigzag d'origine). **Validée.** *(01/12/2026)*
+- **Expression « il explique »** : yeux grands ouverts, bouche ouverte quand il parle, patte blanche levée à droite reliée au corps par un bras roux, baguette en bois au bout doré qui accompagne ses mots par de petits mouvements. Le bras a été ajouté par Claude en appliquant la règle n°1 (la patte flottait dans l'original). *(01/12/2026, en attente de validation)*
 
 ## Animations souhaitées
 
@@ -53,6 +54,30 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 - **Jamais de marron ni de beige** dans le fond : l'échiquier doit ressortir.
 - **Mouvement du fond lent et discret** : il ne doit jamais distraire de l'échiquier.
 - **Minouche à 82 % de la taille de Maître Moustache.**
+
+## Audio
+
+- **Tout le son est généré par le code** (aucun son téléchargé, aucun droit d'auteur). Code : `generateur/audio.py` et `generateur/musique.py`.
+- **Musique : une ambiance par catégorie**, avec une variation tirée au hasard pour chaque vidéo (même titre = même musique). **Les 4 ambiances sont validées** *(01/12/2026, "excellent")* :
+  - OUVERTURE : marimba et pizzicato, joyeux
+  - PRINCIPE : lo-fi calme (batterie douce, piano électrique, basse)
+  - PARTIE CÉLÈBRE : cordes solennelles et pizzicato
+  - COUP DE GÉNIE : suspense (pizzicato grave, tic-tac), puis montée vers un final triomphal aux deux tiers de la vidéo
+- **Plus de piano systématique** : Brian veut de la variété. *(01/12/2026)*
+- **Bruitages** : clac de bois (coup), toc sourd (prise), ding (flèche verte), deux notes graves (flèche rouge), pop (nouvelle bulle), petit son qui monte (Minouche surprise), carillon (écran de fin).
+- **Volume** : toutes les ambiances ont le même volume moyen. Quand les voix arriveront, la musique doit baisser pendant les dialogues.
+
+## Voix
+
+- **Voix gratuites Piper**, licences CC BY 4.0 : crédit à mettre dans la légende (« Voix : Piper (SIWIS, MLS, CC BY 4.0) »).
+- **Minouche** : voix « siwis », réglage « prononcé » (+5 demi-tons). **Choisie par Brian.** *(01/12/2026)*
+- **Maître Moustache** : voix « mls » n°52 choisie à l'oreille, mais son articulation mesurée est mauvaise. Classement automatique des 49 voix masculines en cours pour proposer mieux. *(01/12/2026)*
+- **Les personnages doivent articuler correctement** : chaque réplique est réécoutée par une reconnaissance vocale (Vosk) et comparée au texte. Sous 75 % de correspondance, elle est refaite plus lentement, puis signalée si ça ne suffit pas. *(consigne de Brian, 01/12/2026)*
+- **La notation d'échecs est lue en français parlé** : « 3.Dh5 » est dit « trois, dame ache cinq ». La bulle garde la notation normale.
+
+## Textes
+
+- **Une réplique trop longue est coupée en deux bulles** plutôt que d'être réduite sur 3 lignes en petit. *(observé sur « Retiens : au début… », 01/12/2026)*
 
 ## En attente de validation
 - Minouche : pas encore redessinée
