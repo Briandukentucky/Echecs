@@ -1,0 +1,46 @@
+# Veille concurrence : chaque samedi soir, GitHub lit les flux YouTube publics des chaînes de
+# production/concurrents.txt et range le tableau dans production/concurrence.md.
+# La tâche du dimanche (cloud Claude, réseau filtré) n'a plus qu'à lire ce fichier.
+# Se lance aussi quand la liste des concurrents change, et à la main (onglet Actions de GitHub).
+name: Veille concurrence
+
+on:
+  schedule:
+    - cron: "0 19 * * 6"          # samedi 19h UTC (20h heure de Paris en hiver)
+  push:
+    paths:
+      - production/concurrents.txt
+      - outils/concurrence.py
+      - .github/workflows/concurrence.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lire les flux des concurrents
+        run: |
+          {
+            echo "# Veille concurrence (générée automatiquement par GitHub Actions)"
+            echo
+            echo "Mise à jour : $(date -u '+%d/%m/%Y %H:%M') UTC. Source : flux publics YouTube, 28 derniers jours."
+            echo "Indice : vues de la vidéo divisées par la moyenne de SA chaîne (x1.5 = 50 % au-dessus de son habitude)."
+            echo
+            echo '```'
+            python outils/concurrence.py 28 || true
+            echo '```'
+          } > production/concurrence.md
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "Veille concurrence"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add production/concurrence.md
+          git diff --cached --quiet || git commit -m "Veille concurrence du $(date -u '+%d/%m/%Y')"
+          git pull --rebase && git push
