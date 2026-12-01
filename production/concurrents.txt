@@ -1,0 +1,7 @@
+# Chaînes YouTube concurrentes suivies par l'auto-évaluation (lues par outils/concurrence.py).
+# Une ligne par chaîne : identifiant de chaîne (UC...) | nom | pourquoi on la suit
+# Pour ajouter une chaîne repérée dans ton fil Shorts : demande à Claude de trouver son identifiant et de l'ajouter ici.
+UCuBdpc0DEJOhl0eeNsFTWeg | TNG AI Chess | chaîne 100 % IA (analyses, voix générée), en anglais
+UCcXH6W9ey_h8LEx2lFxp5fg | Echecs - Blitzstream | référence francophone, sujets et titres qui marchent en France
+UCsKZ2yOsgfNxln8xH5WkGvg | Remote Chess Academy | Shorts « un piège par vidéo », proche de la catégorie Ouvertures
+UCJ77dmD5qxj0d1SbxJ8zt6A | ChessAlive | pièces 3D animées avec voix IA, format proche ; très récente, en observation
