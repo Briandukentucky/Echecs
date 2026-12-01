@@ -293,6 +293,14 @@ def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", mus
 
 # ------------------------------------------------------------------ production
 
+def description(texte):
+    """Description de publication (TikTok, Instagram…) : ajoute TOUJOURS le crédit des voix,
+    exigé par leurs licences. Toute publication doit passer par cette fonction."""
+    from voix import CREDIT_VOIX
+    texte = texte.rstrip()
+    return texte if CREDIT_VOIX in texte else f"{texte}\n\n{CREDIT_VOIX}"
+
+
 def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None):
     """Écrit une image PNG par trame dans out_dir (comme berger.py).
     Si mp4 et ffmpeg sont donnés, assemble aussi la vidéo (sans son)."""

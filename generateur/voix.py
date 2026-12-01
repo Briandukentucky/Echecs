@@ -1,7 +1,7 @@
 # Voix des personnages (synthèse Piper, gratuite) + contrôle automatique de l'articulation (Vosk).
 #
 #   Minouche         : voix « siwis », montée de 5 demi-tons (réglage « prononcé », validé par Brian)
-#   Maître Moustache : voix « mls » n°52, légèrement ralentie pour bien articuler (validée par Brian)
+#   Maître Moustache : voix « upmc », locuteur « pierre » (choisie par Brian pour sa bonne articulation)
 #
 # dire(qui, texte, sortie_wav)  -> durée en secondes
 # verifier(wav, texte)          -> (score de 0 à 1, ce que la reconnaissance vocale a compris)
@@ -17,8 +17,12 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 
 PERSOS = {
     "min": dict(modele="fr_FR-siwis-medium.onnx", speaker=None, vitesse=0.95, demi_tons=5),
-    "mou": dict(modele="fr_FR-mls-medium.onnx", speaker=52, vitesse=1.08, demi_tons=-1),
+    "mou": dict(modele="fr_FR-upmc-medium.onnx", speaker=1, vitesse=1.05, demi_tons=-1),  # « pierre »
 }
+
+# Crédit OBLIGATOIRE (licences CC BY / CC BY-SA) : à mettre dans la description de CHAQUE vidéo.
+CREDIT_VOIX = ("Voix : synthèse Piper. Minouche : SIWIS (CC BY 4.0). "
+               "Maître Moustache : UPMC « pierre » (CC BY-SA 4.0).")
 SEUIL = 0.75        # en dessous : articulation jugée insuffisante, la réplique est signalée
 
 

@@ -69,9 +69,9 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 
 ## Voix
 
-- **Voix gratuites Piper**, licences CC BY 4.0 : crédit à mettre dans la légende (« Voix : Piper (SIWIS, MLS, CC BY 4.0) »).
+- **Voix gratuites Piper.** **Crédit obligatoire dans la description de CHAQUE vidéo**, sans exception : « Voix : synthèse Piper. Minouche : SIWIS (CC BY 4.0). Maître Moustache : UPMC « pierre » (CC BY-SA 4.0). » Le texte est dans `voix.CREDIT_VOIX`, et `moteur.description()` l'ajoute automatiquement. *(consigne de Brian, 01/12/2026)*
 - **Minouche** : voix « siwis », réglage « prononcé » (+5 demi-tons). **Choisie par Brian.** *(01/12/2026)*
-- **Maître Moustache** : voix « mls » n°52 choisie à l'oreille, mais son articulation mesurée est mauvaise. Classement automatique des 49 voix masculines en cours pour proposer mieux. *(01/12/2026)*
+- **Maître Moustache** : voix « upmc », locuteur « pierre », vitesse 1,05, -1 demi-ton. **Choisie par Brian.** Articulation mesurée 0,67, contre 0,30 pour l'ancienne voix mls n°52, écartée car incompréhensible en fin de dialogue. *(01/12/2026)*
 - **Les personnages doivent articuler correctement** : chaque réplique est réécoutée par une reconnaissance vocale (Vosk) et comparée au texte. Sous 75 % de correspondance, elle est refaite plus lentement, puis signalée si ça ne suffit pas. *(consigne de Brian, 01/12/2026)*
 - **La notation d'échecs est lue en français parlé** : « 3.Dh5 » est dit « trois, dame ache cinq ». La bulle garde la notation normale.
 
