@@ -10,6 +10,7 @@ Ces fichiers sont donc rangés ici et installés par `outils/installer_voix.sh`,
 | `voix/fr_FR-upmc-medium.*` | rhasspy/piper-voices v1.0.0 | CC BY-SA 4.0 (crédit obligatoire) |
 | `vosk-model-small-fr-0.22.zip` | alphacephei.com/vosk/models | Apache 2.0 |
 | `wheels/` | paquets Python de Vosk pour Linux, Python 3.13 | Apache 2.0, MIT, BSD, MPL |
+| `wheels/chess-1.11.2-py3-none-any.whl` | python-chess 1.11.2 (dernière version), construit depuis pypi.org | GPL 3.0 |
 
 Le crédit des voix est ajouté automatiquement à chaque description de vidéo (`moteur.description()`).
 Ne pas remplacer les voix : leurs empreintes sont vérifiées à l'installation.

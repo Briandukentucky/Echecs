@@ -4,7 +4,7 @@
 #   ou   : python3 stockfish_eval.py --moves "e2e4 e7e5 ..." [profondeur] [multipv]  (depuis la position initiale)
 # Sortie : pour chaque ligne, l'évaluation du point de vue des Blancs (+ = avantage Blancs ; mate N) et la suite en UCI.
 import subprocess, sys
-SF = "/tmp/sf171/src/stockfish"
+SF = "/tmp/stockfish/src/stockfish"
 args = sys.argv[1:]
 if args[0] == "--moves": pos = "position startpos moves " + args[1]; rest = args[2:]
 else: pos = "position fen " + args[0]; rest = args[1:]

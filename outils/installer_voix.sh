@@ -23,6 +23,12 @@ python3 -c "import vosk" 2>/dev/null || \
   python3 -m pip install -q --no-index --find-links "$BIN/wheels" vosk 2>/dev/null || \
   python3 -m pip install -q --no-index --find-links "$BIN/wheels" --break-system-packages vosk
 
+# --- python-chess 1.11.2 (légalité des coups), même méthode hors ligne
+python3 -c "import chess" 2>/dev/null || \
+  python3 -m pip install -q --no-index --find-links "$BIN/wheels" chess 2>/dev/null || \
+  python3 -m pip install -q --no-index --find-links "$BIN/wheels" --break-system-packages chess
+python3 -c "import chess" || { echo "ERREUR : python-chess absent"; exit 1; }
+
 # --- Piper (binaire Linux)
 if [ ! -x "$OUTILS_ECHECS/piper/piper" ]; then
   tar -xzf "$BIN/piper_linux_x86_64.tar.gz" -C "$OUTILS_ECHECS"      # crée piper/piper et piper/espeak-ng-data
