@@ -25,7 +25,10 @@ Demande de Brian : « N'oublie pas de me demander mon avis, surtout les premièr
 
 Réponses de Brian aux propositions des comptes rendus, inscrites par Claude lors des sessions avec Brian. La production du dimanche les applique à partir de la date indiquée. Format : date | proposition | décision de Brian.
 
-(Aucune décision pour l'instant.)
+- 06/12/2026 | Proposition 1 du 06/12 : accroche « défi » sur 1 ou 2 vidéos par semaine | **Acceptée** (« le concept de défi me plaît bien »). À appliquer dès la production du 13/12/2026 : sur 1 ou 2 vidéos, Minouche lance le défi (« Trouveras-tu le coup ? »), courte pause, puis la réponse. Titre en défi possible (« Trouve le coup de… »). Sans copier les concurrents.
+- 06/12/2026 | Idée de Brian : faire du défi **une catégorie à part entière** | **Acceptée sur le principe.** Une nouvelle catégorie touche au moteur (fond, musique, mise en page) : elle sera conçue et validée avec Brian lors d'une session sur l'ordinateur. En attendant, le défi reste une accroche dans les 4 catégories existantes, et la production ne crée pas de catégorie seule.
+- 06/12/2026 | Proposition 2 du 06/12 : compte TikTok Business | En attente, à vérifier par Brian dans TikTok. À reposer.
+- 06/12/2026 | Vidéos du 04/12 (étude de Réti) et du 05/12 (gambit dame) | Brian confirme qu'elles sont bien sorties (il les a regardées). Leur absence dans les statistiques vient de Metricool, pas de la publication. Les compter comme publiées.
 
 ## Méthode
 
