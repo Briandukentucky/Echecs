@@ -13,3 +13,9 @@
 2026-12-03 | Principe | Le clouage (absolu Fb5 / relatif Fg4)
 2026-12-04 | Coup célèbre | L'étude de Réti (1921), 1.Rg7 !!
 2026-12-05 | Ouverture | Le gambit dame (accepté : piège 3...b5 ; refusé 2...e6)
+2026-12-07 | Ouverture | La défense sicilienne : 1.e4 c5 (contrôle de d4), 2.Cf3 d6 3.d4 cxd4 4.Cxd4, jusqu'à la Najdorf 4...Cf6 5.Cc3 a6
+2026-12-08 | Partie célèbre | La partie du siècle, D. Byrne vs R. Fischer (13 ans), New York 1956 : 17...Fe6 !!, moulinet jusqu'à 23...axb6, mat au 41e coup
+2026-12-09 | Principe | L'enfilade (clouage à l'envers) : 1.Ta6+ gagne la dame derrière le roi
+2026-12-10 | Ouverture | Le gambit du roi : 1.e4 e5 2.f4, 2...exf4 3.Cf3 (contre Dh4+), refus 2...Fc5
+2026-12-11 | Principe | L'attaque à la découverte : 1.Cd6+ démasque le fou c2 sur la dame h7
+2026-12-12 | Coup de génie | Levitsky vs Marshall, Breslau 1912 : 23...Dg3 !! (trois prises, toutes perdantes ; légende des pièces d'or)

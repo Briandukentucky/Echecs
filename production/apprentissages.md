@@ -39,4 +39,31 @@ Réponses de Brian aux propositions des comptes rendus, inscrites par Claude lor
 
 ## Entrées
 
-(La première entrée sera écrite par la production du 06/12/2026.)
+### 06/12/2026 (première entrée)
+
+Statistiques TikTok lues dans Metricool le 06/12 à 17h45 (vues au moins 3 jours après publication sauf mention).
+
+| Date | Vidéo | Catégorie | Système | Durée | Vues | Likes | Visionnage complet | Temps moyen |
+|---|---|---|---|---|---|---|---|---|
+| 30/11 | Coup du berger | Ouverture | v2 | 62 s | 624 | 11 | n.d. | n.d. |
+| 01/12 | La fourchette | Principe | v2 | 70 s | 621 | 10 | n.d. | n.d. |
+| 02/12 | Partie de l'Opéra | Partie célèbre | v2 | 69 s | 548 | 2 | n.d. | n.d. |
+| 03/12 | Le clouage | Principe | v2 | 68 s | 502 | 4 | n.d. (3 jours) | n.d. |
+| 17/11 | Ouverture italienne | Ouverture | ancien | 62 s | 736 | 8 | n.d. | n.d. |
+| 18/11 | Système de Londres | Ouverture | ancien | 62 s | 552 | 8 | n.d. | n.d. |
+
+Observations :
+- **Indicateur principal indisponible** : Metricool renvoie vide pour le visionnage complet (TKPO13), le temps moyen (TKPO15) et la part « Pour toi » (TKPO16). Aucune conclusion possible sur la rétention.
+- Les vidéos du 04/12 (étude de Réti) et du 05/12 (gambit dame) n'apparaissent pas dans les statistiques TikTok : à vérifier.
+- Les 4 vidéos v2 publiées durent 62 à 70 s d'après TikTok, au-dessus de la cible 45-60 s. Cette semaine, les 6 vidéos sont calibrées entre 52 et 59 s.
+- Vues : 500 à 750 par vidéo, sans différence nette entre catégories ni entre systèmes (trop peu de vidéos, « à confirmer »).
+- Concurrence (veille du 05/12) : chez Remote Chess Academy, les titres « piège » et « même les GM… » dépassent la moyenne de la chaîne (x1,3 à x1,8). Chez TNG AI Chess, les titres en défi (« Can you find… ») sont au-dessus de la moyenne (x1,4 à x1,5). Le format question-défi et les pièges attirent.
+
+Changements appliqués cette semaine : aucun (phase de rodage, aucune décision de Brian inscrite). Seule évolution, dans les règles existantes : des durées visées plus courtes (52 à 59 s).
+
+Effet des changements de la semaine précédente : sans objet (première entrée).
+
+Propositions pour Brian :
+1. Tester une accroche « défi » sur 1 ou 2 vidéos par semaine : Minouche lance « Trouveras-tu le coup ? » et on laisse 2 secondes avant la réponse, avec un titre du type « Trouve le coup de Marshall ». C'est inspiré de TNG AI Chess, sans rien copier.
+2. Rendre les statistiques de rétention disponibles : si le compte TikTok n'est pas un compte Business, le passer en Business. Cela devrait donner à Metricool le visionnage complet et le temps moyen, et activer les miniatures personnalisées. À vérifier par Brian dans TikTok et Metricool.
+
