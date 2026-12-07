@@ -6,6 +6,8 @@
 #   PRINCIPE       : lo-fi calme (batterie douce, piano électrique, basse)
 #   PARTIE CÉLÈBRE : cordes solennelles et pizzicato
 #   COUP DE GÉNIE  : suspense (pizzicato grave, tic-tac), puis montée triomphale
+#   DÉFI           : jeu télévisé (basse pulsée, batterie), tension pendant le compte à rebours,
+#                    accord de réussite à la révélation
 #
 # musique(categorie, duree, graine) -> tableau numpy mono 44,1 kHz
 import math, zlib
@@ -264,10 +266,70 @@ def _coup_de_genie(p, rng, duree, racine):
         k += 1; t += 4 * b
 
 
-def musique(categorie, duree, seed=0):
+def _groove_defi(p, rng, racine, prog, b, debut, fin, mesure0=0):
+    """Groove de jeu télévisé : basse pulsée, batterie, accords piqués, petite mélodie en cloche.
+    Rien n'est posé en dehors de [debut, fin[."""
+    def add(t, s, vol):
+        if debut <= t < fin:
+            p.add(t, s, vol)
+    mesure, t = mesure0, debut
+    while t < fin:
+        acc = [racine + x for x in A[prog[mesure % 4]]]
+        for i in range(8):                                   # basse en croches, octave sur les temps faibles
+            add(t + i * b / 2, basse(hz(acc[0] - 24 + (12 if i % 2 else 0)), b / 2), 0.30)
+        for i in (0, 2):
+            add(t + i * b, grosse_caisse(), 0.32)
+        for i in (1, 3):
+            add(t + i * b, caisse_claire(), 0.16)
+        for i in range(8):
+            add(t + i * b / 2, charleston(), 0.05)
+        for i in (0.5, 1.5, 2.5, 3.5):                       # accords piqués à contretemps
+            for m in acc:
+                add(t + i * b, marimba(hz(m + 12), 0.4), 0.07)
+        if mesure % 2 == 1:
+            for i, m in enumerate(_melodie(rng, MAJ, racine, 4, 24)):
+                if rng.random() < 0.75:
+                    add(t + i * b, cloche(hz(m), 0.8), 0.06)
+        mesure += 1; t += 4 * b
+    return mesure
+
+
+def _defi(p, rng, duree, racine, rebours=None):
+    """DÉFI : groove joyeux, puis tension pendant le compte à rebours (basse qui pulse, tic-tac,
+    accord suspendu, souffle qui monte), accord de réussite à la révélation, et le groove repart."""
+    tempo = rng.uniform(112, 124); b = 60 / tempo
+    prog = PROGRESSIONS["OUVERTURE"][rng.integers(4)]
+    t0, t1 = rebours or (duree * 0.2, duree * 0.2 + 3.0)
+    m = _groove_defi(p, rng, racine, prog, b, 0.0, t0)
+    # tension : accord de dominante tenu, pulsation grave qui accélère, tic-tac
+    acc_v = [racine + x for x in A["V"]]
+    for x in acc_v:
+        p.add(t0, cordes(hz(x - 12), t1 - t0 + 0.3), 0.08)
+    t, pas = t0, 0.5
+    while t < t1 - 0.05:
+        p.add(t, basse(hz(acc_v[0] - 24), 0.3), 0.35)
+        p.add(t, tictac(), 0.10)
+        t += pas; pas = max(0.18, pas * 0.86)
+    p.add(t1 - 1.5, montee(1.5), 0.16)
+    # réussite : accord majeur éclatant + arpège rapide
+    acc_i = [racine + x for x in A["I"]]
+    p.add(t1, grosse_caisse(0.6), 0.45)
+    for x in acc_i:
+        p.add(t1, cordes(hz(x), 2.0), 0.10)
+    for i, x in enumerate(acc_i + [acc_i[0] + 12]):
+        p.add(t1 + i * 0.07, marimba(hz(x + 12)), 0.18)
+    p.add(t1 + 0.28, cloche(hz(acc_i[0] + 24), 1.5), 0.12)
+    _groove_defi(p, rng, racine, prog, b, t1 + 4 * b, duree, m)
+
+
+def musique(categorie, duree, seed=0, reperes=None):
+    """reperes : moments clés de la vidéo, ex. {"rebours": (début, fin)} pour la catégorie DÉFI."""
     rng = np.random.default_rng(seed)
     p = Piste(duree)
-    if categorie == "PRINCIPE":
+    reperes = reperes or {}
+    if categorie == "DÉFI":
+        racine = 60 + int(rng.integers(-3, 4)); _defi(p, rng, duree, racine, reperes.get("rebours"))
+    elif categorie == "PRINCIPE":
         racine = 60 + int(rng.integers(-4, 3)); _principe(p, rng, duree, racine)
     elif categorie == "PARTIE CÉLÈBRE":
         racine = 57 + int(rng.integers(-3, 4)); _partie_celebre(p, rng, duree, racine)

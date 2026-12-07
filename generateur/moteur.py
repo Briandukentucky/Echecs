@@ -13,6 +13,10 @@
 #           MS  Minouche surprise               MN  Maître Moustache neutre
 #           MH  Minouche ravie                  MMH Maître Moustache content
 #           CTA écran de fin « Abonne-toi »
+#           DEFI compte à rebours 3-2-1 (3 s fixes, pas de réplique) : le spectateur cherche le coup
+#
+# Catégorie DÉFI (07/12/2026) : Minouche lance le défi (MQ), scène DEFI, puis Maître Moustache révèle.
+# Exemple : generateur/test_defi.py
 #
 # Utilisation dans un fichier de vidéo : voir generateur/modele_v2.py
 import math, os, subprocess, sys
@@ -34,7 +38,7 @@ CH = os.path.join(RACINE, "charte")
 OL = (22, 20, 22)
 ROSE, BLEU = (252, 92, 160), (31, 95, 191)
 RED, GREEN = (225, 45, 45, 225), (58, 163, 60, 225)
-CATEGORIES = ("OUVERTURE", "PRINCIPE", "PARTIE CÉLÈBRE", "COUP DE GÉNIE")
+CATEGORIES = ("OUVERTURE", "PRINCIPE", "PARTIE CÉLÈBRE", "COUP DE GÉNIE", "DÉFI")
 
 
 def police(taille):
@@ -337,7 +341,34 @@ CODES = {
     "MQ": ("min", "question", "neutre"), "MS": ("min", "surprise", "neutre"), "MH": ("min", "ravie", "neutre"),
     "MT": ("mou", "neutre", "explique"), "MN": ("mou", "neutre", "neutre"), "MMH": ("mou", "neutre", "content"),
     "CTA": (None, "ravie", "content"),
+    "DEFI": (None, "question", "neutre"),
 }
+DUREE_DECOMPTE = 3.0     # durée du compte à rebours du DÉFI (s), indépendante de RYTHME
+
+
+def compte_a_rebours(img, tl):
+    """Gros chiffre 3, 2, 1 dans un cercle, à la place de la bulle (l'échiquier reste visible).
+    L'anneau jaune se vide en 3 s ; le chiffre « saute » à chaque seconde."""
+    k = 2                                                   # suréchantillonnage (bords lisses)
+    n = max(1, 3 - int(tl))
+    frac = tl - int(tl)
+    echelle = 1 + 0.3 * max(0.0, 1 - frac / 0.15)
+    cx, cy, r = 540, 1225, 100
+    taille = 2 * (r + 40)
+    cal = Image.new("RGBA", (taille * k, taille * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cal)
+    c = taille * k / 2
+    rr = r * k
+    d.ellipse((c - rr, c - rr, c + rr, c + rr), fill=(255, 255, 255, 255), outline=OL + (255,), width=7 * k)
+    reste = max(0.0, 1 - tl / DUREE_DECOMPTE)
+    ra = rr + 22 * k
+    d.arc((c - ra, c - ra, c + ra, c + ra), 0, 360, fill=OL + (255,), width=22 * k)
+    if reste > 0:
+        d.arc((c - ra, c - ra, c + ra, c + ra), -90, -90 + 360 * reste, fill=(250, 210, 40, 255), width=14 * k)
+    d.text((c, c + 4 * k), str(n), font=police(150 * echelle * k), fill=ROSE, anchor="mm",
+           stroke_width=6 * k, stroke_fill=OL)
+    cal = cal.resize((taille, taille), Image.LANCZOS)
+    img.paste(cal, (cx - taille // 2, cy - taille // 2), cal)
 
 
 def _bouche(t):
@@ -426,7 +457,9 @@ def minutage(scenes, voix=None):
     MV, out = 0.55 * RYTHME, []
     for i, (code, txt, dur, pos, moves, *_r) in enumerate(scenes):
         v = voix[i] if voix else None
-        if v:
+        if code == "DEFI":
+            out.append(int(round(DUREE_DECOMPTE * FPS)))
+        elif v:
             s = max(DEBUT_VOIX + v["duree"] + MARGE_VOIX, 0.25 + len(moves) * MV + TENUE_COUPS)
             out.append(int(math.ceil(s * FPS)))
         else:
@@ -443,6 +476,10 @@ def evenements(scenes, minu=None):
     for (code, txt, dur, pos, moves, hl, red, arrs), frames in zip(scenes, minu):
         if code == "CTA":
             ev.append((T + 0.1, "fin"))
+        elif code == "DEFI":
+            for s in range(3):
+                ev.append((T + 0.03 + s, "decompte"))
+            ev.append((T + DUREE_DECOMPTE - 0.08, "top"))
         elif txt:
             ev.append((T + 0.02, "pop"))
         if code == "MS":
@@ -473,13 +510,15 @@ def assembler(scenes, out_dir, mp4, ffmpeg, categorie="OUVERTURE", titre="", mus
     import audio, musique as MU
     minu = minu or minutage(scenes, voix)
     ev, duree = evenements(scenes, minu)
-    pistes, T = [], 0.0
+    pistes, T, reperes = [], 0.0, {}
     for i, frames in enumerate(minu):
         if voix and voix[i]:
             pistes.append((T + DEBUT_VOIX, voix[i]["wav"], voix[i]["duree"]))
+        if scenes[i][0] == "DEFI" and "rebours" not in reperes:
+            reperes["rebours"] = (T, T + frames / FPS)
         T += frames / FPS
     wav = os.path.join(out_dir, "bande_son.wav")
-    audio.bande_son(ev, duree, wav, musique, categorie, MU.graine(titre), voix=pistes)
+    audio.bande_son(ev, duree, wav, musique, categorie, MU.graine(titre), voix=pistes, reperes=reperes)
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(out_dir, "f%05d.png"),
                     "-itsoffset", f"{decalage:.4f}", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", mp4], check=True)
@@ -559,6 +598,8 @@ def produire(titre, categorie, scenes, out_dir, mp4=None, ffmpeg=None, voix=True
             personnages(img, code, tg, bouche)
             if code == "CTA":
                 ecran_fin(img)
+            elif code == "DEFI":
+                compte_a_rebours(img, tl)
             elif txt:
                 bulle(img, qui, txt, POINTE[qui])
             img.save(os.path.join(out_dir, f"f{n:05d}.png"), compress_level=1)   # compression légère = plus rapide

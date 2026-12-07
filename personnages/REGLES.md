@@ -102,11 +102,32 @@ Validées sur la vidéo test `apercus/moustache_test.mp4` *(01/12/2026, "c'est t
 - **Avec les voix, les vidéos sont plus longues** (le berger passe d'environ 50 s à 76 s). On ne rogne pas la voix : **ce sont les scripts qui s'adaptent**, avec des répliques plus courtes. *(décision de Brian, 01/12/2026)*
 - **Un sujet trop riche est découpé en plusieurs vidéos (série en plusieurs parties)**, par exemple les différentes branches d'une ouverture. *(décision de Brian, 01/12/2026)*
 - **Durée cible : 45 à 60 s par vidéo**, voix comprises. Au-delà, raccourcir les répliques ou découper le sujet. *(01/12/2026)*
+- **Variantes d'une ouverture** : voir « Catégorie OUVERTURE » (une variante par semaine, nom de la variante dans le titre, sans numéro). La règle ci-dessous ne vaut que pour les autres séries.
 - **Séries** : le numéro est dans le titre, par exemple « Partie italienne (1/3) ». À la fin de chaque partie sauf la dernière, Minouche annonce la suite. Les parties sont publiées **des jours qui se suivent**, dans l'ordre. *(01/12/2026)*
 
 ## Textes
 
 - **Une réplique trop longue est coupée en deux bulles** plutôt que d'être réduite sur 3 lignes en petit. *(observé sur « Retiens : au début… », 01/12/2026)*
+
+## Catégorie OUVERTURE : expliquer les idées
+
+**Validée** sur `apercus/sicilienne_idees_test.mp4` *(07/12/2026, « parfait »)*. Exemple : `generateur/test_ouverture_idees.py`.
+- **Priorité aux idées, pas à la liste des coups** : l'idée principale de l'ouverture (centre, structure de pions), le **plan de chaque camp**, **de quel côté de l'échiquier** chacun attaque et les **coups recherchés**. *(demande de Brian, 07/12/2026)*
+- **Les coups de base se jouent à l'écran sans être lus à voix haute** (« Voici la suite la plus jouée. ») : lire 7 coups prenait 12 s.
+- **Mise en scène** : cases dorées sur la zone d'attaque, flèches bleues numérotées pour les coups recherchés, un coup typique joué sur l'échiquier, morale qui résume le plan en une phrase.
+- Au plus une phrase d'histoire ou d'anecdote.
+- **Séries de variantes** : une ouverture riche (ex. la sicilienne) est couverte en plusieurs vidéos, **une variante par semaine**, pas des jours qui se suivent. **Pas de numéro** (« 1/3 ») : le titre donne le nom de l'ouverture et de la variante, ex. « La sicilienne : la Najdorf ». *(décision de Brian, 07/12/2026)*
+
+## Catégorie DÉFI
+
+**Validée** sur `apercus/defi_test.mp4` *(07/12/2026, « c'est pas mal »)*. Code : `generateur/moteur.py` (scène `DEFI`), exemple : `generateur/test_defi.py`.
+- **Fond** : bleu nuit vers indigo. **Musique** : jeu télévisé (groove joyeux, tension pendant le compte à rebours, accord de réussite à la révélation). *(choix de Brian)*
+- **Compte à rebours 3-2-1** de 3 s, dans la zone de la bulle : l'échiquier reste visible. Anneau jaune qui se vide, bip à chaque chiffre, bip aigu final.
+- **Déroulé** : Minouche lance le défi (« Trouveras-tu le coup ? ») → scène `DEFI` → révélation par Maître Moustache (flèche verte) → explication → « Tu l'avais trouvé ? Dis-le en commentaire ! » → écran de fin.
+- **Fréquence** : 1 Défi par semaine pour commencer, on mesure avant d'en mettre plus. *(choix de Brian)*
+- **De vrais challenges directement** : mats en 2 ou 3, combinaisons, sacrifices, pièges où le coup évident perd. Pas de montée de niveau progressive. *(décision de Brian, 07/12/2026)*
+- **L'accroche « défi » reste possible** dans les autres catégories, en plus de la vidéo DÉFI. *(décision de Brian, 07/12/2026)*
+- **Explications développées** : expliquer pourquoi la solution marche **et pourquoi les coups tentants mais faux échouent**, en montrant leur réfutation. Analyse faite avec Stockfish en multipv (plusieurs coups candidats). *(demande de Brian, 07/12/2026)*
 
 ## En attente de validation
 - Minouche : pas encore redessinée

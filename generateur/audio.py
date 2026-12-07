@@ -3,7 +3,7 @@
 #
 # bande_son(evenements, duree, chemin_wav) écrit un WAV stéréo 44,1 kHz.
 # evenements : liste de (temps_en_secondes, type) avec type parmi :
-#   "coup", "prise", "ding", "menace", "pop", "surprise", "fin"
+#   "coup", "prise", "ding", "menace", "pop", "surprise", "fin", "trait", "decompte", "top"
 import math, wave
 import numpy as np
 
@@ -98,8 +98,25 @@ def son_trait():
     return 0.05 * s * env
 
 
+def _bip(f, d):
+    t = _t(d)
+    s = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t)
+    return 0.16 * s * np.minimum(1, t / 0.005) * np.minimum(1, (t[-1] - t) / 0.03)
+
+
+def son_decompte():
+    """Compte à rebours du DÉFI : bip court de jeu télévisé (3, 2, 1)."""
+    return _bip(880, 0.16)
+
+
+def son_top():
+    """Fin du compte à rebours : bip plus aigu et plus long (« top ! »)."""
+    return _bip(1760, 0.35)
+
+
 SONS = {"coup": son_coup, "prise": son_prise, "ding": son_ding, "menace": son_menace,
-        "pop": son_pop, "surprise": son_surprise, "fin": son_fin, "trait": son_trait}
+        "pop": son_pop, "surprise": son_surprise, "fin": son_fin, "trait": son_trait,
+        "decompte": son_decompte, "top": son_top}
 
 
 # ------------------------------------------------------------------ piano doux
@@ -162,12 +179,13 @@ def courbe_musique(voix, n):
     return 1 - (1 - ATTENUATION) * lisse
 
 
-def bande_son(evenements, duree, chemin_wav, musique=True, categorie="OUVERTURE", graine=0, voix=()):
-    """voix : liste de (début en secondes, chemin du WAV, durée)."""
+def bande_son(evenements, duree, chemin_wav, musique=True, categorie="OUVERTURE", graine=0, voix=(), reperes=None):
+    """voix : liste de (début en secondes, chemin du WAV, durée).
+    reperes : moments clés transmis à la musique (ex. compte à rebours du DÉFI)."""
     mix = np.zeros(int(SR * duree) + SR)
     if musique:
         import musique as MU
-        p = MU.musique(categorie, duree, graine)[:len(mix)]
+        p = MU.musique(categorie, duree, graine, reperes)[:len(mix)]
         if voix:
             p = p * courbe_musique(voix, len(p))
         mix[:len(p)] += p

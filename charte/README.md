@@ -14,14 +14,15 @@ Ce fichier en donne le résumé. En cas de doute, REGLES.md fait foi.
 ## Scènes
 
 `(code, texte, durée, position, coups animés, cases dorées, cases rouges, flèches)`
-- codes : `MQ` Minouche pose une question, `MS` Minouche surprise, `MH` Minouche ravie, `MT` Maître Moustache explique (baguette), `MN` Maître Moustache neutre, `MMH` Maître Moustache content, `CTA` écran de fin.
+- codes : `MQ` Minouche pose une question, `MS` Minouche surprise, `MH` Minouche ravie, `MT` Maître Moustache explique (baguette), `MN` Maître Moustache neutre, `MMH` Maître Moustache content, `CTA` écran de fin, `DEFI` compte à rebours 3-2-1 (3 s fixes, texte `None`, catégorie DÉFI, exemple `generateur/test_defi.py`).
 - La durée indiquée ne sert que sans voix : avec les voix, chaque scène dure le temps de la réplique.
 - Flèches : `(départ, arrivée, couleur)` ou `(départ, arrivée, couleur, "1")`. Couleurs : `RED` menace ou erreur, `GREEN` bon coup, `BLEU_F` option ou idée, `ORANGE` attention, `pale(couleur)` option déjà vue. Exemple d'arborescence : `generateur/test_fleches.py`.
 
 ## Format
 
 - **45 à 60 secondes** par vidéo, voix comprises. Trop long : raccourcir les répliques ou découper le sujet en série.
-- **Séries** : numéro dans le titre, ex. « Partie italienne (1/3) », pastille « 1/3 » sur la miniature (`partie="1/3"`). Minouche annonce la suite à la fin de chaque partie sauf la dernière. Parties publiées des jours qui se suivent, dans l'ordre.
+- **Ouvertures** : expliquer les idées (plan et côté d'attaque de chaque camp, coups recherchés), coups de base joués sans être lus. Variantes d'une ouverture riche : une par semaine, nom de la variante dans le titre, sans numéro (ex. « La sicilienne : la Najdorf »). Exemple : `generateur/test_ouverture_idees.py`.
+- **Autres séries** : numéro dans le titre, ex. « Partie italienne (1/3) », pastille « 1/3 » sur la miniature (`partie="1/3"`). Minouche annonce la suite à la fin de chaque partie sauf la dernière. Parties publiées des jours qui se suivent, dans l'ordre.
 - Une réplique trop longue est coupée en deux bulles (3 lignes maximum).
 - Chaque vidéo commence par Minouche : « Maître Moustache, Maître Moustache, comment… » suivi de la question du jour.
 - MP4 H.264 + AAC, 1080x1920, 30 fps.

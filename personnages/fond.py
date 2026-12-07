@@ -12,6 +12,7 @@ PALETTES = {
     "PRINCIPE":       ((92, 200, 160), (232, 244, 196)),    # vert menthe -> vert pâle
     "PARTIE CÉLÈBRE": ((156, 136, 236), (248, 206, 222)),   # violet -> rose pâle
     "COUP DE GÉNIE":  ((246, 118, 112), (255, 222, 212)),   # corail -> rose pâle (l'or manquait de contraste)
+    "DÉFI":           ((26, 32, 86), (112, 98, 206)),       # bleu nuit -> indigo (ambiance énigme, choix de Brian 07/12/2026)
 }
 
 _cache = {}
@@ -61,7 +62,7 @@ if __name__ == "__main__":
     import minouche as N, moustache as M
     here = os.path.dirname(os.path.abspath(__file__))
     tpl = Image.open(os.path.join(here, "..", "charte", "tpl_0.5.png")).convert("RGB")
-    planche = Image.new("RGB", (4 * 540 + 30, 960), (255, 255, 255))
+    planche = Image.new("RGB", (len(PALETTES) * 550 - 20, 960), (255, 255, 255))
     pm = N.render("neutre", t=0.0)
     po = M.render("neutre", t=0.0)
     for i, cat in enumerate(PALETTES):
