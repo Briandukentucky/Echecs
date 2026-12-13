@@ -75,3 +75,31 @@ Propositions pour Brian :
 1. Tester une accroche « défi » sur 1 ou 2 vidéos par semaine : Minouche lance « Trouveras-tu le coup ? » et on laisse 2 secondes avant la réponse, avec un titre du type « Trouve le coup de Marshall ». C'est inspiré de TNG AI Chess, sans rien copier.
 2. Rendre les statistiques de rétention disponibles : si le compte TikTok n'est pas un compte Business, le passer en Business. Cela devrait donner à Metricool le visionnage complet et le temps moyen, et activer les miniatures personnalisées. À vérifier par Brian dans TikTok et Metricool.
 
+
+### 13/12/2026
+
+Statistiques TikTok lues dans Metricool le 13/12 à 17h45 (vidéos d'au moins 3 jours, sauf mention).
+
+| Date | Vidéo | Catégorie | Durée | Vues | Likes | Visionnage complet | Temps moyen |
+|---|---|---|---|---|---|---|---|
+| 07/12 | La défense sicilienne | Ouverture | 58 s | 607 | 8 | n.d. | n.d. |
+| 08/12 | La partie du siècle | Partie célèbre | 58 s | 644 | 7 | n.d. | n.d. |
+| 09/12 | L'enfilade | Principe | 52 s | 662 | 3 | n.d. | n.d. |
+| 10/12 | Le gambit du roi | Ouverture | 58 s | 654 | 7 | n.d. | n.d. |
+| 11/12 | L'attaque à la découverte | Principe | 56 s | 526 (2 jours) | 4 | n.d. | n.d. |
+| 12/12 | Le coup de Marshall | Coup de génie | 58 s | 70 (1 jour) | 0 | n.d. | n.d. |
+
+Observations :
+- **Indicateur principal toujours indisponible** : visionnage complet (TKPO13), temps moyen (TKPO15) et part « Pour toi » (TKPO16) restent vides. Aucune conclusion sur la rétention.
+- Vues : les 4 vidéos de 52 à 58 s (07 au 10/12) font en moyenne 642 vues, contre 563 pour les 5 vidéos v2 de 62 à 70 s (30/11 au 05/12). Tendance favorable aux vidéos plus courtes, mais seulement sur les vues et avec d'autres changements en même temps (nouvelle façon d'expliquer les ouvertures) : à confirmer.
+- Pas d'écart net entre catégories (500 à 660 vues partout). Commentaires et partages toujours à 0.
+- L'étude de Réti (04/12) n'apparaît toujours pas dans les statistiques (Brian a confirmé qu'elle est sortie).
+- Concurrence (veille du 12/12) : chez TNG AI Chess, les défis « Can you find… » restent nettement au-dessus de la moyenne (x1,7 à x2,6), ce qui conforte la catégorie DÉFI lancée cette semaine. Chez Remote Chess Academy, « 100-year-old TRAP still works today! » fait x3,4 : les pièges anciens qui marchent encore attirent beaucoup. Blitzstream vit du championnat du monde (actualité).
+
+Changements appliqués cette semaine (décisions de Brian du 07/12) : première vidéo DÉFI (samedi 19/12, mat à l'étouffée) ; ouverture expliquée par les idées, avec la variante de la semaine de la sicilienne (le Dragon). Aucun autre changement (rodage).
+
+Effet des changements de la semaine précédente : vidéos calibrées entre 52 et 58 s ; les vues ont un peu monté (voir ci-dessus), à confirmer.
+
+Propositions pour Brian :
+1. (reposée) Passer le compte TikTok en compte Business, pour obtenir le visionnage complet et le temps moyen dans Metricool : sans eux, l'auto-évaluation ne peut pas mesurer la rétention.
+2. Un « piège d'ouverture qui marche encore » une semaine sur deux dans la catégorie OUVERTURE (en plus des variantes), avec un titre du type « Ce piège a 100 ans et marche encore ». Inspiré de la tendance chez Remote Chess Academy (x3,4), sans rien copier.

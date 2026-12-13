@@ -19,3 +19,10 @@
 2026-12-10 | Ouverture | Le gambit du roi : 1.e4 e5 2.f4, 2...exf4 3.Cf3 (contre Dh4+), refus 2...Fc5
 2026-12-11 | Principe | L'attaque à la découverte : 1.Cd6+ démasque le fou c2 sur la dame h7
 2026-12-12 | Coup de génie | Levitsky vs Marshall, Breslau 1912 : 23...Dg3 !! (trois prises, toutes perdantes ; légende des pièces d'or)
+2026-12-14 | Partie célèbre | Réti vs Tartakower, Vienne 1910 (Caro-Kann) : 8.O-O-O Cxe4? 9.Dd8+!! Rxd8 10.Fg5+ (échec double), 11.Td8# ou 11.Fd8# (épisode 18)
+2026-12-15 | Principe | La règle du carré (course roi contre pion, trait aux Noirs nulle / aux Blancs gain, pion a4) (épisode 19)
+2026-12-16 | Ouverture | La sicilienne : le Dragon (5...g6, fou g7, attaque yougoslave, ...Tc8/...Ce5-c4, 12.h4 h5 Soltis, idée Fh6) (épisode 20)
+2026-12-17 | Principe | Le mat du couloir (Td8#, case de fuite h3/...h6) (épisode 21)
+2026-12-18 | Coup de génie | La position de Saavedra (1895) : 6.c8=T !! (6.c8=D? Tc4+ pat) (épisode 22)
+2026-12-19 | Défi | Trouve le mat en 2 : 1.Dg8+!! Txg8 2.Cf7# — thème : mat à l'étouffée (exercice construit) (épisode 23)
+Variantes en cours : sicilienne : faites (ouverte jusqu'à la Najdorf le 07/12, Dragon le 16/12), restantes (Scheveningen, Alapin 2.c3, Rossolimo, sicilienne fermée)
