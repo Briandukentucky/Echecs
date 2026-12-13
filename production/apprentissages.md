@@ -34,6 +34,9 @@ Réponses de Brian aux propositions des comptes rendus, inscrites par Claude lor
 - 07/12/2026 | Ouvertures : expliquer les idées (demande de Brian) | **Validé** sur `personnages/apercus/sicilienne_idees_test.mp4` (« parfait ») : idée principale, plan et côté d'attaque de chaque camp, coups recherchés ; coups de base joués sans être lus. À appliquer dès la production du 13/12/2026.
 - 07/12/2026 | Séries de variantes d'ouverture | **Option 2 de Brian** : une variante par semaine (pas des jours qui se suivent), sans numéro, nom de la variante dans le titre (« La sicilienne : la Najdorf »).
 - 06/12/2026 | Vidéos du 04/12 (étude de Réti) et du 05/12 (gambit dame) | Brian confirme qu'elles sont bien sorties (il les a regardées). Leur absence dans les statistiques vient de Metricool, pas de la publication. Les compter comme publiées.
+- 13/12/2026 | Proposition 1 du 13/12 (reposée du 06/12) : compte TikTok Business | **Refusée pour l'instant** (« pas de TikTok Business pour l'instant »). Remplace la ligne « En attente » du 06/12. Ne plus la reposer chaque semaine : Brian en reparlera s'il change d'avis. L'analyse se fait donc avec les vues, les likes, les commentaires et les partages.
+- 13/12/2026 | Proposition 2 du 13/12 : « piège d'ouverture qui marche encore », une semaine sur deux | **Acceptée**, dans la catégorie OUVERTURE (pas de nouvelle catégorie). À appliquer dès la production du 20/12/2026, puis une semaine sur deux. Le piège s'ajoute à la variante de la semaine : ces semaines-là, il y a 2 vidéos OUVERTURE, et une seule de chacune des autres catégories.
+- 13/12/2026 | Durée du compte à rebours des Défis | **3 secondes, on garde** (« les gens peuvent faire pause »). Ne pas proposer de l'allonger.
 
 ## Méthode
 
