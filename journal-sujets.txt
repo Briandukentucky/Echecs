@@ -25,4 +25,11 @@
 2026-12-17 | Principe | Le mat du couloir (Td8#, case de fuite h3/...h6) (épisode 21)
 2026-12-18 | Coup de génie | La position de Saavedra (1895) : 6.c8=T !! (6.c8=D? Tc4+ pat) (épisode 22)
 2026-12-19 | Défi | Trouve le mat en 2 : 1.Dg8+!! Txg8 2.Cf7# — thème : mat à l'étouffée (exercice construit) (épisode 23)
-Variantes en cours : sicilienne : faites (ouverte jusqu'à la Najdorf le 07/12, Dragon le 16/12), restantes (Scheveningen, Alapin 2.c3, Rossolimo, sicilienne fermée)
+2026-12-21 | Ouverture | La sicilienne : l'Alapin (2.c3 prépare d4, 2...d5 3.exd5 Dxd5, pion isolé d4 après ...cxd4 cxd4, 9.Cc3 chasse la dame) (épisode 24)
+2026-12-22 | Principe | L'opposition des rois (Rd5+d4 contre Rd7 : trait aux Noirs gagné, 1...Rc7 2.Re6 ; trait aux Blancs nulle, 1.Rc5 Rc7) (épisode 25)
+2026-12-23 | Ouverture | piège : le piège de Légal (5.h3 Fh5? 6.Cxe5! Fxd1?? 7.Fxf7+ Re7 8.Cd5# ; 6...Cxe5 7.Dxh5 un pion de plus) (épisode 26)
+2026-12-24 | Partie célèbre | L'Immortelle, Anderssen vs Kieseritzky, Londres 1851 (partie amicale) : 18.Fd6, 18...Fxg1? 19.e5, 22.Df6+!! 23.Fe7# (Kieseritzky aurait abandonné avant) (épisode 27)
+2026-12-25 | Coup de génie | Topalov vs Shirov, Linares 1998 : 47...Fh3 !! (fous de couleurs opposées, le fou libère f5 pour le roi) (épisode 28)
+2026-12-26 | Défi | Trouve le mat en 2 : 1.Dxc6+!! bxc6 2.Fa6# — thème : mat de Boden (exercice construit) (épisode 29)
+Variantes en cours : sicilienne : faites (ouverte jusqu'à la Najdorf le 07/12, Dragon le 16/12, Alapin le 21/12), restantes (Scheveningen, Rossolimo, sicilienne fermée)
+Pièges d'ouverture (une semaine sur deux) : dernier le 23/12 (piège de Légal) ; prochain lors de la production du 03/01/2027

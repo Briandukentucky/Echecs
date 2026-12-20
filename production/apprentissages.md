@@ -106,3 +106,33 @@ Effet des changements de la semaine précédente : vidéos calibrées entre 52 e
 Propositions pour Brian :
 1. (reposée) Passer le compte TikTok en compte Business, pour obtenir le visionnage complet et le temps moyen dans Metricool : sans eux, l'auto-évaluation ne peut pas mesurer la rétention.
 2. Un « piège d'ouverture qui marche encore » une semaine sur deux dans la catégorie OUVERTURE (en plus des variantes), avec un titre du type « Ce piège a 100 ans et marche encore ». Inspiré de la tendance chez Remote Chess Academy (x3,4), sans rien copier.
+
+
+### 20/12/2026
+
+Statistiques TikTok lues dans Metricool le 20/12 vers 18h (vidéos d'au moins 3 jours, sauf mention).
+
+| Date | Vidéo | Catégorie | Durée | Vues | Likes | Partages | Visionnage complet | Temps moyen |
+|---|---|---|---|---|---|---|---|---|
+| 12/12 | Le coup de Marshall | Coup de génie | 58 s | 423 | 3 | 0 | n.d. | n.d. |
+| 14/12 | Réti - Tartakower | Partie célèbre | 58 s | 690 | 6 | 1 | n.d. | n.d. |
+| 15/12 | La règle du carré | Principe | 54 s | 227 | 0 | 0 | n.d. | n.d. |
+| 16/12 | La sicilienne : le Dragon | Ouverture | 58 s | 226 | 0 | 0 | n.d. | n.d. |
+| 17/12 | Le mat du couloir | Principe | 54 s | 244 | 1 | 4 | n.d. | n.d. |
+| 18/12 | Saavedra | Coup de génie | 55 s | 247 (2 jours) | 3 | 0 | n.d. | n.d. |
+| 19/12 | Défi mat en 2 | Défi | n.d. | absente des statistiques (1 jour) | | | | |
+
+Observations :
+- **Chute nette des vues à partir du 15/12** : 226 à 247 vues pour les 4 vidéos du 15 au 18/12, contre 420 à 690 (moyenne d'environ 600) pour les vidéos précédentes. Rien n'a changé dans la fabrication entre le 14 et le 15/12 (même moteur, mêmes durées, mêmes légendes). Cause inconnue (algorithme, période de l'année, distribution du compte) : à surveiller la semaine prochaine.
+- Indicateur principal (visionnage complet, temps moyen) toujours indisponible (pas de compte Business, décision de Brian du 13/12).
+- Premiers partages : 4 pour le mat du couloir (17/12). Un seul cas, à confirmer.
+- La vidéo DÉFI du 19/12 n'apparaît pas encore dans les statistiques : son effet sera mesuré la semaine prochaine.
+- Concurrence (veille du 19/12) : chez Remote Chess Academy, « Fischer's 3 Rules… » fait x3,2 et x2,2 : les conseils d'un grand champion résumés en quelques règles attirent beaucoup. Chez TNG AI Chess, les défis restent réguliers (x1,0 à x1,3), avec des titres du type « …mais c'est une gaffe ». Blitzstream baisse après le championnat du monde.
+
+Changements appliqués cette semaine (décision de Brian du 13/12) : premier piège d'ouverture (le piège de Légal, mercredi 23/12), en plus de la variante de la sicilienne (l'Alapin). Aucun autre changement (rodage).
+
+Effet des changements de la semaine précédente : première vidéo DÉFI (19/12) pas encore mesurable ; l'ouverture expliquée par les idées (Dragon, 16/12) a fait 226 vues, dans la chute générale de la semaine : pas de conclusion.
+
+Propositions pour Brian :
+1. De temps en temps, un PRINCIPE présenté comme « les conseils d'un champion » (ex. « 3 conseils de Capablanca pour les finales »), inspiré de la tendance chez Remote Chess Academy (x2,2 à x3,2), sans rien copier. Uniquement des conseils vérifiés dans les sources.
+2. Regarder dans l'application TikTok (statistiques d'une vidéo du 15 au 18/12) d'où viennent les vues et s'il y a un avertissement ou une restriction : les vues ont été divisées par près de 3 depuis le 15/12 sans changement de notre côté.
