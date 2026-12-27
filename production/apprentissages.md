@@ -136,3 +136,31 @@ Effet des changements de la semaine précédente : première vidéo DÉFI (19/12
 Propositions pour Brian :
 1. De temps en temps, un PRINCIPE présenté comme « les conseils d'un champion » (ex. « 3 conseils de Capablanca pour les finales »), inspiré de la tendance chez Remote Chess Academy (x2,2 à x3,2), sans rien copier. Uniquement des conseils vérifiés dans les sources.
 2. Regarder dans l'application TikTok (statistiques d'une vidéo du 15 au 18/12) d'où viennent les vues et s'il y a un avertissement ou une restriction : les vues ont été divisées par près de 3 depuis le 15/12 sans changement de notre côté.
+
+
+### 27/12/2026
+
+Statistiques TikTok lues dans Metricool le 27/12 vers 17h50 (vidéos d'au moins 3 jours).
+
+| Date | Vidéo | Catégorie | Durée | Vues | Likes | Partages | Visionnage complet | Temps moyen |
+|---|---|---|---|---|---|---|---|---|
+| 18/12 | Saavedra | Coup de génie | 55 s | 247 | 3 | 0 | n.d. | n.d. |
+| 19/12 | Défi mat en 2 (étouffée) | Défi | 57 s | 257 | 5 | 0 | n.d. | n.d. |
+| 21/12 | La sicilienne : l'Alapin | Ouverture | 58 s | 691 | 1 | 0 | n.d. | n.d. |
+| 22/12 | L'opposition | Principe | 55 s | 713 | 4 | 0 | n.d. | n.d. |
+| 23/12 à 26/12 | Piège de Légal, Immortelle, Shirov, Défi Boden | | | absentes des statistiques | | | | |
+
+Observations :
+- **Les vues sont remontées** : 691 et 713 pour les 21 et 22/12, au niveau d'avant la chute (environ 600-700), après 226 à 257 vues du 15 au 19/12. La baisse semble passagère (algorithme ou période), sans lien visible avec le contenu.
+- Le premier Défi (19/12) a fait 257 vues, mais il est sorti pendant la période creuse : pas de conclusion. Il a eu 5 likes, le meilleur score de cette période.
+- **Les vidéos du 23 au 26/12 n'apparaissent pas dans les statistiques**, même celles de plus de 3 jours (piège de Légal, Immortelle) : retard de Metricool comme pour l'étude de Réti, ou souci de publication à vérifier.
+- Visionnage complet et temps moyen toujours indisponibles (pas de compte Business, décision de Brian).
+- Concurrence (veille du 26/12) : chez Remote Chess Academy, « Carlsen's 6 Simple Rules… » fait x2,4 et « Why You're STUCK Below 1000 ELO » x1,6 : les règles d'un champion et les titres qui parlent du niveau du spectateur attirent. Chez TNG AI Chess, les défis tiennent x1,2 à x1,3 avec des titres qui racontent une petite histoire (« Black just stopped checkmate, but… »).
+
+Changements appliqués cette semaine : aucun (rodage, pas de nouvelle décision de Brian). Semaine sans piège d'ouverture (une semaine sur deux, prochain le 03/01/2027). Variante de la semaine : la Scheveningen.
+
+Effet des changements de la semaine précédente : premier piège d'ouverture (Légal, 23/12) pas encore mesurable (absent des statistiques).
+
+Propositions pour Brian :
+1. (reposée du 20/12) De temps en temps, un PRINCIPE présenté comme « les conseils d'un champion » (ex. « 3 conseils de Capablanca pour les finales »), conseils vérifiés dans les sources. La tendance se confirme chez Remote Chess Academy (x2,4 cette semaine, x2,2 à x3,2 la précédente).
+2. Des titres de Défi qui racontent une petite histoire au lieu de « Trouve le mat en N » (ex. « Les Noirs se croient à l'abri… »), inspiré de TNG AI Chess sans rien copier.

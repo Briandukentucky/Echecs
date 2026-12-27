@@ -31,5 +31,11 @@
 2026-12-24 | Partie célèbre | L'Immortelle, Anderssen vs Kieseritzky, Londres 1851 (partie amicale) : 18.Fd6, 18...Fxg1? 19.e5, 22.Df6+!! 23.Fe7# (Kieseritzky aurait abandonné avant) (épisode 27)
 2026-12-25 | Coup de génie | Topalov vs Shirov, Linares 1998 : 47...Fh3 !! (fous de couleurs opposées, le fou libère f5 pour le roi) (épisode 28)
 2026-12-26 | Défi | Trouve le mat en 2 : 1.Dxc6+!! bxc6 2.Fa6# — thème : mat de Boden (exercice construit) (épisode 29)
-Variantes en cours : sicilienne : faites (ouverte jusqu'à la Najdorf le 07/12, Dragon le 16/12, Alapin le 21/12), restantes (Scheveningen, Rossolimo, sicilienne fermée)
+2026-12-28 | Ouverture | La sicilienne : la Scheveningen (5...e6 petit centre d6-e6, attaque Keres 6.g4 h6 7.h4, plan noir ...Cc6 puis ...d5) (épisode 30)
+2026-12-29 | Principe | La surcharge (tour d8 qui défend le fou d4 et la case e8 : 1.Dxd4 ! Txd4?? 2.Te8#, exemple construit) (épisode 31)
+2026-12-30 | Partie célèbre | Edward Lasker vs G. A. Thomas, Londres 1912 (partie amicale) : 11.Dxh7+ !! chasse au roi jusqu'à 18.Rd2# (épisode 32)
+2026-12-31 | Coup de génie | Rotlewi vs Rubinstein, Lodz 1907 : 22...Txc3 !! 23.gxh4 Td2 !! 24.Dxd2 Fxe4+ 25.Dg2 Th3 (épisode 33)
+2027-01-01 | Principe | L'échec perpétuel (1.Dg5+ Rh8 2.Df6+ Rg8, 1.Dxa3?? Td1#, nulle par répétition, exemple construit) (épisode 34)
+2027-01-02 | Défi | Trouve le mat en 3 : 1.Ce7+ Rh8 2.Dxh7+!! Rxh7 3.Th3# — thème : mat d'Anastasie (exercice construit) (épisode 35)
+Variantes en cours : sicilienne : faites (ouverte jusqu'à la Najdorf le 07/12, Dragon le 16/12, Alapin le 21/12, Scheveningen le 28/12), restantes (Rossolimo, sicilienne fermée)
 Pièges d'ouverture (une semaine sur deux) : dernier le 23/12 (piège de Légal) ; prochain lors de la production du 03/01/2027
